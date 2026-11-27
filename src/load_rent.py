@@ -1,42 +1,302 @@
+"""Validate and atomically load the Urban Atlas V2 rental staging table."""
 
+from __future__ import annotations
+
+import argparse
+import os
+import re
 from pathlib import Path
+from typing import Final
+from uuid import uuid4
+
 import pandas as pd
-from sqlalchemy import create_engine, text
+from sqlalchemy import (
+    BigInteger,
+    Date,
+    Integer,
+    Numeric,
+    Text,
+    create_engine,
+    text,
+)
+from sqlalchemy.engine import Connection, Engine
 
-CSV_FILE = Path("data/processed/rent_2bed_flat.csv")
-
-# Connect to the local PostgreSQL database
-engine = create_engine(
-    "postgresql+psycopg:///urban_atlas"
+from ingest_rent import (
+    DEFAULT_OUTPUT_FILE,
+    DEFAULT_RECENT_QUARTERS,
+    validate_rent_data,
 )
 
-# Read processed rental data
-df = pd.read_csv(CSV_FILE)
 
-# Validate the data before loading
-keys = ["rental_area", "property_type", "bedrooms", "quarter"]
+DEFAULT_DATABASE_URL: Final = "postgresql+psycopg:///urban_atlas"
+DEFAULT_SCHEMA: Final = "public"
+DEFAULT_TABLE: Final = "stg_rent_v2"
+V1_TABLE: Final = "stg_rent_2bed_flat"
+IDENTIFIER_PATTERN: Final = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,39}$")
 
-assert not df.empty, "Rental dataset is empty"
-assert df.duplicated(subset=keys).sum() == 0, "Duplicate keys found"
-assert df["quarter"].nunique() == 20, "Unexpected quarter count"
+SQL_TYPES: Final = {
+    "rental_region": Text(),
+    "rental_area": Text(),
+    "property_type": Text(),
+    "bedrooms": Integer(),
+    "quarter": Date(),
+    "lease_count": BigInteger(),
+    "median_rent": Numeric(10, 2),
+}
 
-# Convert quarter strings to dates
-df["quarter"] = pd.to_datetime(df["quarter"]).dt.date
 
-# Replace the staging table with the validated dataset
-df.to_sql(
-    "stg_rent_2bed_flat",
-    con=engine,
-    if_exists="replace",
-    index=False
-)
+def _validate_identifier(value: str, label: str) -> str:
+    if not IDENTIFIER_PATTERN.fullmatch(value):
+        raise ValueError(f"Invalid PostgreSQL {label}: {value!r}")
+    return value
 
-# Verify the number of loaded rows
-with engine.connect() as connection:
-    result = connection.execute(
-        text("SELECT COUNT(*) FROM stg_rent_2bed_flat")
+
+def _qualified_table(schema: str, table: str) -> str:
+    return f'"{schema}"."{table}"'
+
+
+def read_processed_data(csv_file: Path) -> pd.DataFrame:
+    if not csv_file.is_file():
+        raise FileNotFoundError(
+            f"Processed V2 file not found: {csv_file}. "
+            "Run ingest_rent.py first."
+        )
+    data = pd.read_csv(csv_file)
+    return validate_rent_data(
+        data,
+        expected_quarters=DEFAULT_RECENT_QUARTERS,
     )
-    print("Rows loaded into PostgreSQL:", result.scalar())
 
-print("Rental data load completed!")
 
+def _verify_table(
+    connection: Connection,
+    qualified_table: str,
+    expected_rows: int,
+) -> dict[str, object]:
+    stats = connection.execute(
+        text(
+            f"""
+            SELECT
+                COUNT(*) AS row_count,
+                COUNT(DISTINCT quarter) AS quarter_count,
+                MIN(quarter) AS min_quarter,
+                MAX(quarter) AS max_quarter,
+                COUNT(*) FILTER (
+                    WHERE lease_count IS NULL
+                ) AS null_lease_count,
+                COUNT(*) FILTER (
+                    WHERE median_rent IS NULL
+                ) AS null_median_rent,
+                COUNT(*) FILTER (
+                    WHERE LOWER(BTRIM(rental_area)) = 'group total'
+                ) AS group_total_count,
+                COUNT(*) - COUNT(DISTINCT (
+                    rental_area,
+                    property_type,
+                    bedrooms,
+                    quarter
+                )) AS duplicate_count
+            FROM {qualified_table}
+            """
+        )
+    ).mappings().one()
+
+    result = dict(stats)
+    if result["row_count"] != expected_rows:
+        raise ValueError(
+            f"PostgreSQL row count mismatch: expected {expected_rows}, "
+            f"found {result['row_count']}"
+        )
+    if result["quarter_count"] != DEFAULT_RECENT_QUARTERS:
+        raise ValueError("PostgreSQL quarter count failed validation")
+    if result["group_total_count"] != 0:
+        raise ValueError("PostgreSQL table contains Group Total rows")
+    if result["duplicate_count"] != 0:
+        raise ValueError(
+            "PostgreSQL table contains duplicate business keys"
+        )
+    return result
+
+
+def load_rent_data(
+    data: pd.DataFrame,
+    engine: Engine,
+    schema: str = DEFAULT_SCHEMA,
+    table: str = DEFAULT_TABLE,
+) -> dict[str, object]:
+    """Load through a temporary table and swap only after all checks pass."""
+    schema = _validate_identifier(schema, "schema")
+    table = _validate_identifier(table, "table")
+    if table == V1_TABLE:
+        raise ValueError(
+            f"Refusing to replace protected V1 table {V1_TABLE!r}"
+        )
+
+    clean = validate_rent_data(
+        data,
+        expected_quarters=DEFAULT_RECENT_QUARTERS,
+    )
+    clean = clean.copy()
+    clean["quarter"] = clean["quarter"].dt.date
+
+    temporary_table = _validate_identifier(
+        f"_load_{table}_{uuid4().hex[:8]}",
+        "temporary table",
+    )
+    temporary_qualified = _qualified_table(schema, temporary_table)
+    target_qualified = _qualified_table(schema, table)
+    primary_key_name = _validate_identifier(
+        f"pk_{table}",
+        "constraint",
+    )
+    index_name = _validate_identifier(
+        f"idx_{table}_quarter_layout",
+        "index",
+    )
+    value_check_name = _validate_identifier(
+        f"ck_{table}_nonnegative",
+        "constraint",
+    )
+    layout_check_name = _validate_identifier(
+        f"ck_{table}_layout",
+        "constraint",
+    )
+    area_check_name = _validate_identifier(
+        f"ck_{table}_area",
+        "constraint",
+    )
+
+    # PostgreSQL DDL is transactional. If loading, SQL validation, or the final
+    # swap fails, the existing V2 table remains unchanged.
+    with engine.begin() as connection:
+        clean.to_sql(
+            temporary_table,
+            con=connection,
+            schema=schema,
+            if_exists="fail",
+            index=False,
+            dtype=SQL_TYPES,
+            method="multi",
+            chunksize=1_000,
+        )
+        _verify_table(
+            connection,
+            temporary_qualified,
+            expected_rows=len(clean),
+        )
+
+        connection.execute(
+            text(f"DROP TABLE IF EXISTS {target_qualified}")
+        )
+        connection.execute(
+            text(
+                f'ALTER TABLE {temporary_qualified} '
+                f'RENAME TO "{table}"'
+            )
+        )
+        connection.execute(
+            text(
+                f'ALTER TABLE {target_qualified} '
+                f'ADD CONSTRAINT "{primary_key_name}" '
+                'PRIMARY KEY ('
+                '"rental_area", '
+                '"property_type", '
+                '"bedrooms", '
+                '"quarter"'
+                ')'
+            )
+        )
+        connection.execute(
+            text(
+                f"ALTER TABLE {target_qualified} "
+                'ALTER COLUMN "rental_region" SET NOT NULL'
+            )
+        )
+        connection.execute(
+            text(
+                f'ALTER TABLE {target_qualified} '
+                f'ADD CONSTRAINT "{value_check_name}" '
+                "CHECK ("
+                "(lease_count IS NULL OR lease_count >= 0) AND "
+                "(median_rent IS NULL OR median_rent >= 0)"
+                ")"
+            )
+        )
+        connection.execute(
+            text(
+                f'ALTER TABLE {target_qualified} '
+                f'ADD CONSTRAINT "{layout_check_name}" '
+                "CHECK ("
+                "(property_type = 'flat' AND bedrooms IN (1, 2, 3)) OR "
+                "(property_type = 'house' AND bedrooms IN (2, 3, 4))"
+                ")"
+            )
+        )
+        connection.execute(
+            text(
+                f'ALTER TABLE {target_qualified} '
+                f'ADD CONSTRAINT "{area_check_name}" '
+                "CHECK (LOWER(BTRIM(rental_area)) <> 'group total')"
+            )
+        )
+        connection.execute(
+            text(
+                f'CREATE INDEX "{index_name}" '
+                f"ON {target_qualified} "
+                '("quarter", "property_type", "bedrooms")'
+            )
+        )
+
+    with engine.connect() as connection:
+        return _verify_table(
+            connection,
+            target_qualified,
+            expected_rows=len(clean),
+        )
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--input",
+        type=Path,
+        default=DEFAULT_OUTPUT_FILE,
+    )
+    parser.add_argument(
+        "--database-url",
+        default=os.getenv("DATABASE_URL", DEFAULT_DATABASE_URL),
+        help="SQLAlchemy PostgreSQL URL (or set DATABASE_URL)",
+    )
+    parser.add_argument("--schema", default=DEFAULT_SCHEMA)
+    parser.add_argument("--table", default=DEFAULT_TABLE)
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    data = read_processed_data(args.input)
+    engine = create_engine(args.database_url)
+    try:
+        stats = load_rent_data(
+            data,
+            engine,
+            schema=args.schema,
+            table=args.table,
+        )
+    finally:
+        engine.dispose()
+
+    print("PostgreSQL quality checks: PASS")
+    print(f"Loaded table: {args.schema}.{args.table}")
+    print(f"Rows: {stats['row_count']:,}")
+    print(
+        f"Quarter range: {stats['min_quarter']} to "
+        f"{stats['max_quarter']} "
+        f"({stats['quarter_count']} quarters)"
+    )
+    print(f"NULL lease_count: {stats['null_lease_count']:,}")
+    print(f"NULL median_rent: {stats['null_median_rent']:,}")
+
+
+if __name__ == "__main__":
+    main()
