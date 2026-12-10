@@ -15,3 +15,14 @@ data/processed/
 
 # macOS
 .DS_Store
+
+# dbt generated files
+**/target/
+**/logs/
+**/dbt_packages/
+
+# pytest cache
+.pytest_cache/
+
+# dbt credentials
+profiles.yml

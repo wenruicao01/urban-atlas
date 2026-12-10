@@ -1,0 +1,92 @@
+
+version: 2
+
+models:
+  - name: dim_rental_area
+    description: "One row per original rental statistical area; combined area names are not split or renamed."
+    columns:
+      - name: rental_area_id
+        data_tests:
+          - unique
+          - not_null
+      - name: rental_area
+        description: "Exact statistical-area label from the workbook."
+        data_tests:
+          - not_null
+          - unique
+      - name: rental_region
+        description: "Original source region, filled down within its worksheet block."
+        data_tests:
+          - not_null
+
+  - name: dim_property_type
+    description: "Six supported rental property categories."
+    columns:
+      - name: property_type_id
+        data_tests:
+          - unique
+          - not_null
+      - name: property_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['flat', 'house']
+      - name: bedrooms
+        data_tests:
+          - not_null
+      - name: property_description
+        data_tests:
+          - not_null
+          - unique
+
+  - name: fact_rent
+    description: "One row per rental statistical area, property layout, and reporting quarter. Measures describe the moving year ending in the labelled quarter."
+    columns:
+      - name: rental_area_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_rental_area')
+                field: rental_area_id
+
+      - name: property_type_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_property_type')
+                field: property_type_id
+
+      - name: quarter
+        description: "First day of the source quarter-ending month (March, June, September, December); not the quarter start."
+        data_tests:
+          - not_null
+      - name: lease_count
+        description: "Source moving annual lease count. Suppressed or missing values remain NULL."
+      - name: median_rent
+        description: "Source moving annual median rent. Suppressed or missing values remain NULL; area medians must not be summed or treated as a statewide median."
+
+  - name: mart_rent_trends
+    description: "Rental statistics with the same area's same-layout rent exactly one year earlier and its percentage change."
+    columns:
+      - name: rental_area
+        data_tests:
+          - not_null
+      - name: rental_region
+        data_tests:
+          - not_null
+      - name: property_type
+        data_tests:
+          - not_null
+      - name: bedrooms
+        data_tests:
+          - not_null
+      - name: quarter
+        data_tests:
+          - not_null
+      - name: previous_year_rent
+        description: "Same layout and area exactly one year earlier, or NULL when absent or suppressed."
+      - name: yoy_change_pct
+        description: "100 * (median_rent - previous_year_rent) / previous_year_rent, rounded to two decimal places. NULL when either value is missing or the denominator is zero."

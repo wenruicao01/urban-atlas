@@ -1,0 +1,14 @@
+# Copy to ~/.dbt/profiles.yml, or into another directory passed via --profiles-dir.
+# Keep actual profiles.yml and credentials outside version control.
+urban_atlas_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('PGHOST', 'localhost') }}"
+      user: "{{ env_var('PGUSER', env_var('USER')) }}"
+      password: "{{ env_var('PGPASSWORD', '') }}"
+      port: "{{ env_var('PGPORT', '5432') | int }}"
+      dbname: "{{ env_var('PGDATABASE', 'urban_atlas') }}"
+      schema: "{{ env_var('DBT_SCHEMA', 'dbt_dev') }}"
+      threads: 4

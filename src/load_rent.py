@@ -1,4 +1,4 @@
-"""Validate and atomically load the Urban Atlas V2 rental staging table."""
+"""Validate and transactionally refresh the Urban Atlas V2 staging table."""
 
 from __future__ import annotations
 
@@ -17,15 +17,23 @@ from sqlalchemy import (
     Numeric,
     Text,
     create_engine,
+    inspect,
     text,
 )
 from sqlalchemy.engine import Connection, Engine
 
-from ingest_rent import (
-    DEFAULT_OUTPUT_FILE,
-    DEFAULT_RECENT_QUARTERS,
-    validate_rent_data,
-)
+if __package__:
+    from .ingest_rent import (
+        DEFAULT_OUTPUT_FILE,
+        DEFAULT_RECENT_QUARTERS,
+        validate_rent_data,
+    )
+else:
+    from ingest_rent import (
+        DEFAULT_OUTPUT_FILE,
+        DEFAULT_RECENT_QUARTERS,
+        validate_rent_data,
+    )
 
 
 DEFAULT_DATABASE_URL: Final = "postgresql+psycopg:///urban_atlas"
@@ -71,7 +79,7 @@ def read_processed_data(csv_file: Path) -> pd.DataFrame:
 def _verify_table(
     connection: Connection,
     qualified_table: str,
-    expected_rows: int,
+    expected_data: pd.DataFrame,
 ) -> dict[str, object]:
     stats = connection.execute(
         text(
@@ -79,6 +87,9 @@ def _verify_table(
             SELECT
                 COUNT(*) AS row_count,
                 COUNT(DISTINCT quarter) AS quarter_count,
+                COUNT(DISTINCT rental_area) AS area_count,
+                COUNT(DISTINCT rental_region) AS region_count,
+                COUNT(DISTINCT (property_type, bedrooms)) AS layout_count,
                 MIN(quarter) AS min_quarter,
                 MAX(quarter) AS max_quarter,
                 COUNT(*) FILTER (
@@ -102,13 +113,25 @@ def _verify_table(
     ).mappings().one()
 
     result = dict(stats)
-    if result["row_count"] != expected_rows:
-        raise ValueError(
-            f"PostgreSQL row count mismatch: expected {expected_rows}, "
-            f"found {result['row_count']}"
-        )
-    if result["quarter_count"] != DEFAULT_RECENT_QUARTERS:
-        raise ValueError("PostgreSQL quarter count failed validation")
+    expected_stats = {
+        "row_count": len(expected_data),
+        "quarter_count": DEFAULT_RECENT_QUARTERS,
+        "area_count": expected_data["rental_area"].nunique(),
+        "region_count": expected_data["rental_region"].nunique(),
+        "layout_count": len(
+            expected_data[["property_type", "bedrooms"]].drop_duplicates()
+        ),
+        "min_quarter": expected_data["quarter"].min(),
+        "max_quarter": expected_data["quarter"].max(),
+        "null_lease_count": int(expected_data["lease_count"].isna().sum()),
+        "null_median_rent": int(expected_data["median_rent"].isna().sum()),
+    }
+    for name, expected in expected_stats.items():
+        if result[name] != expected:
+            raise ValueError(
+                f"PostgreSQL {name} mismatch: expected {expected}, "
+                f"found {result[name]}"
+            )
     if result["group_total_count"] != 0:
         raise ValueError("PostgreSQL table contains Group Total rows")
     if result["duplicate_count"] != 0:
@@ -118,13 +141,39 @@ def _verify_table(
     return result
 
 
+def _validate_existing_table(
+    connection: Connection,
+    schema: str,
+    table: str,
+) -> None:
+    """Reject schema drift before updating any existing rows."""
+    columns = inspect(connection).get_columns(table, schema=schema)
+    actual_types = {
+        column["name"]: column["type"].compile(dialect=connection.dialect)
+        for column in columns
+    }
+    expected_types = {
+        name: data_type.compile(dialect=connection.dialect)
+        for name, data_type in SQL_TYPES.items()
+    }
+    if actual_types != expected_types:
+        raise ValueError(
+            f"Existing table {schema}.{table} has an incompatible schema; "
+            "refresh cancelled before modifying data"
+        )
+
+
 def load_rent_data(
     data: pd.DataFrame,
     engine: Engine,
     schema: str = DEFAULT_SCHEMA,
     table: str = DEFAULT_TABLE,
 ) -> dict[str, object]:
-    """Load through a temporary table and swap only after all checks pass."""
+    """Refresh atomically while preserving the identity of an existing table.
+
+    dbt views depend on that table identity. DELETE/INSERT keeps those views,
+    grants, indexes, and constraints intact; a failure rolls back the refresh.
+    """
     schema = _validate_identifier(schema, "schema")
     table = _validate_identifier(table, "table")
     if table == V1_TABLE:
@@ -166,9 +215,13 @@ def load_rent_data(
         "constraint",
     )
 
-    # PostgreSQL DDL is transactional. If loading, SQL validation, or the final
-    # swap fails, the existing V2 table remains unchanged.
+    # All writes and post-load checks share one transaction. A per-target lock
+    # also prevents overlapping runs from creating or refreshing the same table.
     with engine.begin() as connection:
+        connection.execute(
+            text("SELECT pg_advisory_xact_lock(hashtextextended(:target, 0))"),
+            {"target": f"{schema}.{table}"},
+        )
         clean.to_sql(
             temporary_table,
             con=connection,
@@ -182,12 +235,40 @@ def load_rent_data(
         _verify_table(
             connection,
             temporary_qualified,
-            expected_rows=len(clean),
+            expected_data=clean,
         )
 
-        connection.execute(
-            text(f"DROP TABLE IF EXISTS {target_qualified}")
-        )
+        relation_kind = connection.execute(
+            text(
+                "SELECT c.relkind FROM pg_class c "
+                "JOIN pg_namespace n ON n.oid = c.relnamespace "
+                "WHERE n.nspname = :schema AND c.relname = :table"
+            ),
+            {"schema": schema, "table": table},
+        ).scalar()
+        if relation_kind is not None:
+            if relation_kind != "r":
+                raise ValueError(f"Target {schema}.{table} is not a regular table")
+            connection.execute(
+                text(f"LOCK TABLE {target_qualified} IN SHARE ROW EXCLUSIVE MODE")
+            )
+            _validate_existing_table(connection, schema, table)
+            column_list = ", ".join(f'"{name}"' for name in SQL_TYPES)
+            connection.execute(text(f"DELETE FROM {target_qualified}"))
+            connection.execute(
+                text(
+                    f"INSERT INTO {target_qualified} ({column_list}) "
+                    f"SELECT {column_list} FROM {temporary_qualified}"
+                )
+            )
+            stats = _verify_table(
+                connection,
+                target_qualified,
+                expected_data=clean,
+            )
+            connection.execute(text(f"DROP TABLE {temporary_qualified}"))
+            return stats
+
         connection.execute(
             text(
                 f'ALTER TABLE {temporary_qualified} '
@@ -246,12 +327,10 @@ def load_rent_data(
                 '("quarter", "property_type", "bedrooms")'
             )
         )
-
-    with engine.connect() as connection:
         return _verify_table(
             connection,
             target_qualified,
-            expected_rows=len(clean),
+            expected_data=clean,
         )
 
 

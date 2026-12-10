@@ -1,0 +1,25 @@
+
+version: 2
+
+sources:
+  - name: raw_rental
+    schema: public
+    tables:
+      - name: stg_rent_v2
+        description: "Validated rental data loaded by the Python ETL V2 pipeline."
+        columns:
+          - name: rental_region
+            data_tests:
+              - not_null
+          - name: rental_area
+            data_tests:
+              - not_null
+          - name: property_type
+            data_tests:
+              - not_null
+          - name: bedrooms
+            data_tests:
+              - not_null
+          - name: quarter
+            data_tests:
+              - not_null
