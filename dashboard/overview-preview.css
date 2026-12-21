@@ -466,3 +466,9 @@ body:not([data-view="favourites"]) .favourites-panel { display: none; }
 .compare-table td.numeric { min-width: 130px; text-align: right; }
 #compare-chart { max-width: 760px; }
 .compare-table { width: 100%; max-width: 760px; }
+.area-summary { flex-wrap: wrap; }
+.area-summary > div { flex: 1 1 170px; }
+.area-summary h2 { overflow-wrap: normal; }
+.area-summary .selection-badge,
+.area-summary .favourite-button,
+.area-summary #add-compare-button { flex: none; white-space: nowrap; }
