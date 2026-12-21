@@ -9,3 +9,9 @@ data/raw
 data/cache
 preview_map_first.py
 DEPLOY.md
+# Local pipeline dependencies; Vercel installs from pyproject.toml/uv.lock.
+# Without this, the Python builder also installs requirements.txt (dbt etc.)
+# and the function bundle exceeds the size limit.
+requirements.txt
+requirements-web.txt
+render.yaml
