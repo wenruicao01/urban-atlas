@@ -683,17 +683,15 @@ function renderCompare() {
       path += (penDown ? " L " : " M ") + x(index).toFixed(2) + " " + y(value).toFixed(2);
       penDown = true;
     });
-    const line = svgNode("path", { d: path, class: "compare-line" });
-    line.style.stroke = COMPARE_COLORS[areaIndex];
+    const line = svgNode("path", { d: path, class: "compare-line", stroke: COMPARE_COLORS[areaIndex], fill: "none", "stroke-width": 3 });
     chart.append(line);
     const lastIndex = valuesForArea.map((value, index) => available(value) ? index : -1).filter((index) => index >= 0).at(-1);
     if (lastIndex !== undefined) {
-      const dot = svgNode("circle", { cx: x(lastIndex), cy: y(valuesForArea[lastIndex]), r: 4, class: "compare-dot" });
-      dot.style.fill = COMPARE_COLORS[areaIndex];
+      const dot = svgNode("circle", { cx: x(lastIndex), cy: y(valuesForArea[lastIndex]), r: 5, class: "compare-dot", fill: COMPARE_COLORS[areaIndex] });
       chart.append(dot);
     }
   });
-  chart.hidden = false;
+  chart.removeAttribute("hidden");
 }
 
 function render() {

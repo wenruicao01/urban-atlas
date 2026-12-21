@@ -455,8 +455,12 @@ body:not([data-view="favourites"]) .favourites-panel { display: none; }
 .compare-legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 10px 0 4px; font-size: var(--text-label); }
 .compare-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .compare-legend i { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
-#compare-chart { width: 100%; height: auto; }
+#compare-chart { display: block; width: 100%; height: auto; min-height: 180px; }
 .compare-line { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .compare-dot { stroke: white; stroke-width: 1.5; }
 .compare-table { margin-top: 8px; }
 .compare-table th[scope="row"] { text-align: left; color: var(--muted); font-weight: 570; }
+.compare-table { width: auto; min-width: min(560px, 100%); }
+.compare-table th, .compare-table td { padding: 10px 16px; height: auto; }
+.compare-table th[scope="row"] { width: 220px; }
+.compare-table td.numeric { min-width: 130px; text-align: right; }
