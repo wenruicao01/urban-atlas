@@ -268,7 +268,7 @@ body:not([data-view="methodology"]) .methodology { display: none; }
 .neighbourhood-panel { padding: 0; border: 0; background: transparent; }
 .map-stage { position: relative; isolation: isolate; border-radius: 19px; }
 #neighbourhood-map { height: clamp(540px, calc(100dvh - 188px), 1060px); background: #e9ebee; }
-.leaflet-tile-pane { filter: grayscale(.94) contrast(.8) brightness(1.14); }
+.leaflet-tile-pane { filter: saturate(.92) contrast(.98) brightness(1.02); }
 .map-overview { position: absolute; top: 16px; left: 16px; z-index: 3; width: clamp(158px, 19%, 222px); pointer-events: none; }
 #map-rental-context { display: table; max-width: 100%; overflow-wrap: anywhere; margin: 0 0 8px; padding: 6px 10px; border-radius: 999px; background: #fff; color: var(--ink); font-size: var(--text-caption); font-weight: 620; border: 1px solid var(--border); }
 .metric-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }

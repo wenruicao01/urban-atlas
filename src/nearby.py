@@ -17,7 +17,12 @@ import requests
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-CACHE_DIRECTORY = PROJECT_ROOT / "data/cache/maps"
+# Vercel's filesystem is read-only outside /tmp.
+CACHE_DIRECTORY = (
+    Path(tempfile.gettempdir()) / "urban-atlas-map-cache"
+    if os.getenv("VERCEL")
+    else PROJECT_ROOT / "data/cache/maps"
+)
 USER_AGENT = "UrbanAtlasLocal/0.4 (+https://github.com/wenruicao01/urban-atlas)"
 PHOTON_URL = "https://photon.komoot.io"
 VIC_BOUNDS = (140.9, -39.3, 150.1, -33.8)
@@ -224,18 +229,23 @@ class PublicPlaces:
                     "fetched_at": fetched_at,
                     "saved_at": time.time(),
                 }
-                self.cache_directory.mkdir(parents=True, exist_ok=True)
-                # Runtime cache writes are atomic and stay outside Git.
-                descriptor, temporary_path = tempfile.mkstemp(
-                    prefix="map-cache-", dir=self.cache_directory
-                )
                 try:
-                    with os.fdopen(descriptor, "w", encoding="utf-8") as target:
-                        json.dump(entry, target, ensure_ascii=False)
-                    os.replace(temporary_path, path)
-                finally:
-                    if os.path.exists(temporary_path):
-                        os.unlink(temporary_path)
+                    self.cache_directory.mkdir(parents=True, exist_ok=True)
+                    # Runtime cache writes are atomic and stay outside Git.
+                    descriptor, temporary_path = tempfile.mkstemp(
+                        prefix="map-cache-", dir=self.cache_directory
+                    )
+                    try:
+                        with os.fdopen(descriptor, "w", encoding="utf-8") as target:
+                            json.dump(entry, target, ensure_ascii=False)
+                        os.replace(temporary_path, path)
+                    finally:
+                        if os.path.exists(temporary_path):
+                            os.unlink(temporary_path)
+                except OSError:
+                    # Serverless filesystems are read-only outside /tmp;
+                    # the cache is an optimization, never a requirement.
+                    pass
                 return payload, fetched_at, False
             except (requests.RequestException, ValueError) as error:
                 if cached and time.time() - cached.get("saved_at", 0) < 7 * 86400:
