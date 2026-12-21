@@ -5,4 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from vercel_handler import handler  # noqa: E402,F401
+from vercel_handler import handler as _handler  # noqa: E402
+
+
+class handler(_handler):
+    pass
