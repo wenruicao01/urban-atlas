@@ -1,0 +1,3957 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-12T02:43:35.418809+00:00",
+  "rental_area_count": 146,
+  "source": {
+    "title": "Vicmap Features - Locality Point",
+    "url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+    "wfs": "https://opendata.maps.vic.gov.au/geoserver/wfs",
+    "licence": "CC BY 4.0",
+    "attribution": "© State of Victoria, Vicmap Features - Locality Point",
+    "timestamp": "2026-12-12T02:38:00.260Z",
+    "source_sha256": "05ab4e10812e972ff272b2bd1028dedc9050a44db5893a58ff7b1fbb46727cbc"
+  },
+  "coverage_note": "Named locality reference points, not official rental statistical-area boundaries.",
+  "supplementary_source": {
+    "title": "OpenStreetMap / Photon",
+    "licence": "ODbL 1.0",
+    "url": "https://www.openstreetmap.org/copyright",
+    "attribution": "© OpenStreetMap contributors",
+    "verified_at": "2026-12-12",
+    "scope": "Two explicitly labelled St Kilda Road corridor references"
+  },
+  "areas": {
+    "Albert Park-Middle Park-West St Kilda": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Albert Park",
+          "canonical_name": "ALBERT PARK",
+          "source_label": "Albert Park",
+          "lat": -37.842443,
+          "lon": 144.949896,
+          "pfi": 2825,
+          "name_id": 100133,
+          "feature_id": "locality_point.1756",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Middle Park",
+          "canonical_name": "MIDDLE PARK",
+          "source_label": "Middle Park",
+          "lat": -37.851687,
+          "lon": 144.963278,
+          "pfi": 2235,
+          "name_id": 102044,
+          "feature_id": "locality_point.1188",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "St Kilda West",
+          "canonical_name": "ST KILDA WEST",
+          "source_label": "West St Kilda",
+          "lat": -37.858388,
+          "lon": 144.969438,
+          "pfi": 2752,
+          "name_id": 102818,
+          "feature_id": "locality_point.1687",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "Source label 'West St Kilda' mapped explicitly to 'St Kilda West'.",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Altona": {
+      "rental_region": "Outer Western Melbourne",
+      "anchors": [
+        {
+          "name": "Altona",
+          "canonical_name": "ALTONA",
+          "source_label": "Altona",
+          "lat": -37.868226,
+          "lon": 144.829821,
+          "pfi": 1747,
+          "name_id": 100154,
+          "feature_id": "locality_point.721",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Armadale": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Armadale",
+          "canonical_name": "ARMADALE",
+          "source_label": "Armadale",
+          "lat": -37.857179,
+          "lon": 145.021095,
+          "pfi": 1781,
+          "name_id": 100192,
+          "feature_id": "locality_point.754",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Aspendale-Chelsea-Carrum": {
+      "rental_region": "Southern Melbourne",
+      "anchors": [
+        {
+          "name": "Aspendale",
+          "canonical_name": "ASPENDALE",
+          "source_label": "Aspendale",
+          "lat": -38.025267,
+          "lon": 145.104299,
+          "pfi": 1791,
+          "name_id": 100204,
+          "feature_id": "locality_point.764",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Chelsea",
+          "canonical_name": "CHELSEA",
+          "source_label": "Chelsea",
+          "lat": -38.050781,
+          "lon": 145.121875,
+          "pfi": 1514,
+          "name_id": 100725,
+          "feature_id": "locality_point.4184",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Carrum",
+          "canonical_name": "CARRUM",
+          "source_label": "Carrum",
+          "lat": -38.076022,
+          "lon": 145.12237,
+          "pfi": 1487,
+          "name_id": 100694,
+          "feature_id": "locality_point.612",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Bairnsdale": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Bairnsdale",
+          "canonical_name": "BAIRNSDALE",
+          "source_label": "Bairnsdale",
+          "lat": -37.825355,
+          "lon": 147.61261,
+          "pfi": 1811,
+          "name_id": 100231,
+          "feature_id": "locality_point.784",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Ballarat": {
+      "rental_region": "Ballarat",
+      "anchors": [
+        {
+          "name": "Ballarat",
+          "canonical_name": "BALLARAT",
+          "source_label": "Ballarat",
+          "lat": -37.561945,
+          "lon": 143.844319,
+          "pfi": 1820,
+          "name_id": 1050,
+          "feature_id": "locality_point.4302",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Balwyn": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Balwyn",
+          "canonical_name": "BALWYN",
+          "source_label": "Balwyn",
+          "lat": -37.812006,
+          "lon": 145.082291,
+          "pfi": 1833,
+          "name_id": 100254,
+          "feature_id": "locality_point.804",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Bayswater": {
+      "rental_region": "Outer Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Bayswater",
+          "canonical_name": "BAYSWATER",
+          "source_label": "Bayswater",
+          "lat": -37.843048,
+          "lon": 145.268076,
+          "pfi": 1879,
+          "name_id": 100309,
+          "feature_id": "locality_point.982",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Belmont-Grovedale": {
+      "rental_region": "Geelong",
+      "anchors": [
+        {
+          "name": "Belmont",
+          "canonical_name": "BELMONT",
+          "source_label": "Belmont",
+          "lat": -38.172671,
+          "lon": 144.34142,
+          "pfi": 2877,
+          "name_id": 100341,
+          "feature_id": "locality_point.1941",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Grovedale",
+          "canonical_name": "GROVEDALE",
+          "source_label": "Grovedale",
+          "lat": -38.206726,
+          "lon": 144.333329,
+          "pfi": 5301,
+          "name_id": 101393,
+          "feature_id": "locality_point.4008",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Benalla": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Benalla",
+          "canonical_name": "BENALLA",
+          "source_label": "Benalla",
+          "lat": -36.551586,
+          "lon": 145.980003,
+          "pfi": 1549,
+          "name_id": 100344,
+          "feature_id": "locality_point.671",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Bendigo": {
+      "rental_region": "Bendigo",
+      "anchors": [
+        {
+          "name": "Bendigo",
+          "canonical_name": "BENDIGO",
+          "source_label": "Bendigo",
+          "lat": -36.761007,
+          "lon": 144.27898,
+          "pfi": 1553,
+          "name_id": 100348,
+          "feature_id": "locality_point.675",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Bentleigh": {
+      "rental_region": "Southern Melbourne",
+      "anchors": [
+        {
+          "name": "Bentleigh",
+          "canonical_name": "BENTLEIGH",
+          "source_label": "Bentleigh",
+          "lat": -37.92232,
+          "lon": 145.036414,
+          "pfi": 1560,
+          "name_id": 100354,
+          "feature_id": "locality_point.682",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Berwick": {
+      "rental_region": "South Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Berwick",
+          "canonical_name": "BERWICK",
+          "source_label": "Berwick",
+          "lat": -38.033545,
+          "lon": 145.35475,
+          "pfi": 1573,
+          "name_id": 100365,
+          "feature_id": "locality_point.695",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Blackburn": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Blackburn",
+          "canonical_name": "BLACKBURN",
+          "source_label": "Blackburn",
+          "lat": -37.825954,
+          "lon": 145.151451,
+          "pfi": 1605,
+          "name_id": 100400,
+          "feature_id": "locality_point.23",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Boronia": {
+      "rental_region": "Outer Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Boronia",
+          "canonical_name": "BORONIA",
+          "source_label": "Boronia",
+          "lat": -37.862233,
+          "lon": 145.285815,
+          "pfi": 1651,
+          "name_id": 100458,
+          "feature_id": "locality_point.4186",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Box Hill": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Box Hill",
+          "canonical_name": "BOX HILL",
+          "source_label": "Box Hill",
+          "lat": -37.821037,
+          "lon": 145.125443,
+          "pfi": 1660,
+          "name_id": 100468,
+          "feature_id": "locality_point.77",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Brighton": {
+      "rental_region": "Southern Melbourne",
+      "anchors": [
+        {
+          "name": "Brighton",
+          "canonical_name": "BRIGHTON",
+          "source_label": "Brighton",
+          "lat": -37.912622,
+          "lon": 144.995722,
+          "pfi": 1678,
+          "name_id": 100496,
+          "feature_id": "locality_point.93",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Brighton East": {
+      "rental_region": "Southern Melbourne",
+      "anchors": [
+        {
+          "name": "Brighton East",
+          "canonical_name": "BRIGHTON EAST",
+          "source_label": "Brighton East",
+          "lat": -37.918393,
+          "lon": 145.01718,
+          "pfi": 2573,
+          "name_id": 100497,
+          "feature_id": "locality_point.4219",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Broadmeadows-Roxburgh Park": {
+      "rental_region": "North Western Melbourne",
+      "anchors": [
+        {
+          "name": "Broadmeadows",
+          "canonical_name": "BROADMEADOWS",
+          "source_label": "Broadmeadows",
+          "lat": -37.685196,
+          "lon": 144.924751,
+          "pfi": 2575,
+          "name_id": 100508,
+          "feature_id": "locality_point.1656",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Roxburgh Park",
+          "canonical_name": "ROXBURGH PARK",
+          "source_label": "Roxburgh Park",
+          "lat": -37.631367,
+          "lon": 144.929903,
+          "pfi": 3206,
+          "name_id": 102662,
+          "feature_id": "locality_point.2124",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Brunswick": {
+      "rental_region": "North Western Melbourne",
+      "anchors": [
+        {
+          "name": "Brunswick",
+          "canonical_name": "BRUNSWICK",
+          "source_label": "Brunswick",
+          "lat": -37.766938,
+          "lon": 144.961065,
+          "pfi": 1704,
+          "name_id": 100526,
+          "feature_id": "locality_point.116",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Bulleen-Templestowe-Doncaster": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Bulleen",
+          "canonical_name": "BULLEEN",
+          "source_label": "Bulleen",
+          "lat": -37.770007,
+          "lon": 145.090404,
+          "pfi": 2587,
+          "name_id": 100555,
+          "feature_id": "locality_point.1668",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Templestowe",
+          "canonical_name": "TEMPLESTOWE",
+          "source_label": "Templestowe",
+          "lat": -37.754417,
+          "lon": 145.137245,
+          "pfi": 3224,
+          "name_id": 102980,
+          "feature_id": "locality_point.2142",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Doncaster",
+          "canonical_name": "DONCASTER",
+          "source_label": "Doncaster",
+          "lat": -37.786769,
+          "lon": 145.124039,
+          "pfi": 1048,
+          "name_id": 100991,
+          "feature_id": "locality_point.188",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Bundoora-Greensborough-Hurstbridge": {
+      "rental_region": "North Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Bundoora",
+          "canonical_name": "BUNDOORA",
+          "source_label": "Bundoora",
+          "lat": -37.694775,
+          "lon": 145.063982,
+          "pfi": 1394,
+          "name_id": 100568,
+          "feature_id": "locality_point.520",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Greensborough",
+          "canonical_name": "GREENSBOROUGH",
+          "source_label": "Greensborough",
+          "lat": -37.705384,
+          "lon": 145.106809,
+          "pfi": 2426,
+          "name_id": 101381,
+          "feature_id": "locality_point.1373",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Hurstbridge",
+          "canonical_name": "HURSTBRIDGE",
+          "source_label": "Hurstbridge",
+          "lat": -37.63917,
+          "lon": 145.194623,
+          "pfi": 2458,
+          "name_id": 101519,
+          "feature_id": "locality_point.1543",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Burwood-Ashburton": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Burwood",
+          "canonical_name": "BURWOOD",
+          "source_label": "Burwood",
+          "lat": -37.849573,
+          "lon": 145.106537,
+          "pfi": 1421,
+          "name_id": 100601,
+          "feature_id": "locality_point.547",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Ashburton",
+          "canonical_name": "ASHBURTON",
+          "source_label": "Ashburton",
+          "lat": -37.867221,
+          "lon": 145.083349,
+          "pfi": 1789,
+          "name_id": 100202,
+          "feature_id": "locality_point.762",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "CBD-St Kilda Rd": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Melbourne",
+          "canonical_name": "MELBOURNE",
+          "source_label": "Melbourne",
+          "lat": -37.817654,
+          "lon": 144.975574,
+          "pfi": 2227,
+          "name_id": 102000,
+          "feature_id": "locality_point.1181",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "St Kilda Road · Melbourne Grammar section",
+          "source_label": "St Kilda Rd",
+          "lat": -37.834092,
+          "lon": 144.9765773,
+          "feature_id": "relation/14632551",
+          "source_url": "https://www.openstreetmap.org/relation/14632551",
+          "mapping_note": "Public school address on St Kilda Road; corridor reference only."
+        },
+        {
+          "name": "St Kilda Road · southern section",
+          "source_label": "St Kilda Rd",
+          "lat": -37.8620326,
+          "lon": 144.9849742,
+          "feature_id": "way/985512486",
+          "source_url": "https://www.openstreetmap.org/way/985512486",
+          "mapping_note": "OpenStreetMap road-segment reference, not the whole corridor."
+        }
+      ],
+      "kind": "regional_references"
+    },
+    "Camberwell-Glen Iris": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Camberwell",
+          "canonical_name": "CAMBERWELL",
+          "source_label": "Camberwell",
+          "lat": -37.83547,
+          "lon": 145.070535,
+          "pfi": 1443,
+          "name_id": 100632,
+          "feature_id": "locality_point.569",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Glen Iris",
+          "canonical_name": "GLEN IRIS",
+          "source_label": "Glen Iris",
+          "lat": -37.856002,
+          "lon": 145.058634,
+          "pfi": 5207,
+          "name_id": 101267,
+          "feature_id": "locality_point.3915",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Canterbury-Surrey Hills-Mont Albert": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Canterbury",
+          "canonical_name": "CANTERBURY",
+          "source_label": "Canterbury",
+          "lat": -37.824772,
+          "lon": 145.077631,
+          "pfi": 1457,
+          "name_id": 100649,
+          "feature_id": "locality_point.583",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Surrey Hills",
+          "canonical_name": "SURREY HILLS",
+          "source_label": "Surrey Hills",
+          "lat": -37.827788,
+          "lon": 145.096868,
+          "pfi": 2078,
+          "name_id": 102885,
+          "feature_id": "locality_point.902",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Mont Albert",
+          "canonical_name": "MONT ALBERT",
+          "source_label": "Mont Albert",
+          "lat": -37.816279,
+          "lon": 145.10966,
+          "pfi": 2251,
+          "name_id": 102111,
+          "feature_id": "locality_point.1203",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Carlton North": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Carlton North",
+          "canonical_name": "CARLTON NORTH",
+          "source_label": "Carlton North",
+          "lat": -37.786989,
+          "lon": 144.97414,
+          "pfi": 2616,
+          "name_id": 100681,
+          "feature_id": "locality_point.1416",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Carlton-Parkville": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Carlton",
+          "canonical_name": "CARLTON",
+          "source_label": "Carlton",
+          "lat": -37.800383,
+          "lon": 144.96696,
+          "pfi": 1477,
+          "name_id": 100679,
+          "feature_id": "locality_point.603",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Parkville",
+          "canonical_name": "PARKVILLE",
+          "source_label": "Parkville",
+          "lat": -37.796584,
+          "lon": 144.955707,
+          "pfi": 4421,
+          "name_id": 102456,
+          "feature_id": "locality_point.3297",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Carnegie": {
+      "rental_region": "Southern Melbourne",
+      "anchors": [
+        {
+          "name": "Carnegie",
+          "canonical_name": "CARNEGIE",
+          "source_label": "Carnegie",
+          "lat": -37.887605,
+          "lon": 145.062353,
+          "pfi": 1480,
+          "name_id": 100683,
+          "feature_id": "locality_point.606",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Castlemaine": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Castlemaine",
+          "canonical_name": "CASTLEMAINE",
+          "source_label": "Castlemaine",
+          "lat": -37.062377,
+          "lon": 144.217643,
+          "pfi": 1492,
+          "name_id": 100703,
+          "feature_id": "locality_point.4182",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Caulfield": {
+      "rental_region": "Southern Melbourne",
+      "anchors": [
+        {
+          "name": "Caulfield",
+          "canonical_name": "CAULFIELD",
+          "source_label": "Caulfield",
+          "lat": -37.886498,
+          "lon": 145.021757,
+          "pfi": 2756,
+          "name_id": 100708,
+          "feature_id": "locality_point.1691",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Chadstone-Oakleigh": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Chadstone",
+          "canonical_name": "CHADSTONE",
+          "source_label": "Chadstone",
+          "lat": -37.882701,
+          "lon": 145.093181,
+          "pfi": 1503,
+          "name_id": 100715,
+          "feature_id": "locality_point.4183",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Oakleigh",
+          "canonical_name": "OAKLEIGH",
+          "source_label": "Oakleigh",
+          "lat": -37.900964,
+          "lon": 145.09145,
+          "pfi": 4380,
+          "name_id": 102413,
+          "feature_id": "locality_point.3256",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Cheltenham": {
+      "rental_region": "Southern Melbourne",
+      "anchors": [
+        {
+          "name": "Cheltenham",
+          "canonical_name": "CHELTENHAM",
+          "source_label": "Cheltenham",
+          "lat": -37.967005,
+          "lon": 145.068235,
+          "pfi": 2627,
+          "name_id": 100728,
+          "feature_id": "locality_point.1427",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Clayton": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Clayton",
+          "canonical_name": "CLAYTON",
+          "source_label": "Clayton",
+          "lat": -37.922848,
+          "lon": 145.123998,
+          "pfi": 2634,
+          "name_id": 100761,
+          "feature_id": "locality_point.1433",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Coburg-Pascoe Vale South": {
+      "rental_region": "North Western Melbourne",
+      "anchors": [
+        {
+          "name": "Coburg",
+          "canonical_name": "COBURG",
+          "source_label": "Coburg",
+          "lat": -37.741755,
+          "lon": 144.964026,
+          "pfi": 1217,
+          "name_id": 100791,
+          "feature_id": "locality_point.350",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Pascoe Vale South",
+          "canonical_name": "PASCOE VALE SOUTH",
+          "source_label": "Pascoe Vale South",
+          "lat": -37.744944,
+          "lon": 144.940106,
+          "pfi": 4423,
+          "name_id": 102462,
+          "feature_id": "locality_point.3299",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Collingwood-Abbotsford": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Collingwood",
+          "canonical_name": "COLLINGWOOD",
+          "source_label": "Collingwood",
+          "lat": -37.802555,
+          "lon": 144.98848,
+          "pfi": 1234,
+          "name_id": 100812,
+          "feature_id": "locality_point.367",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Abbotsford",
+          "canonical_name": "ABBOTSFORD",
+          "source_label": "Abbotsford",
+          "lat": -37.802787,
+          "lon": 145.002103,
+          "pfi": 1719,
+          "name_id": 100118,
+          "feature_id": "locality_point.131",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Corio": {
+      "rental_region": "Geelong",
+      "anchors": [
+        {
+          "name": "Corio",
+          "canonical_name": "CORIO",
+          "source_label": "Corio",
+          "lat": -38.073945,
+          "lon": 144.358679,
+          "pfi": 3263,
+          "name_id": 100842,
+          "feature_id": "locality_point.2178",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Craigieburn": {
+      "rental_region": "North Western Melbourne",
+      "anchors": [
+        {
+          "name": "Craigieburn",
+          "canonical_name": "CRAIGIEBURN",
+          "source_label": "Craigieburn",
+          "lat": -37.594339,
+          "lon": 144.934074,
+          "pfi": 2660,
+          "name_id": 100864,
+          "feature_id": "locality_point.1459",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Cranbourne": {
+      "rental_region": "South Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Cranbourne",
+          "canonical_name": "CRANBOURNE",
+          "source_label": "Cranbourne",
+          "lat": -38.104555,
+          "lon": 145.279026,
+          "pfi": 1289,
+          "name_id": 100865,
+          "feature_id": "locality_point.422",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Croydon-Lilydale": {
+      "rental_region": "Outer Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Croydon",
+          "canonical_name": "CROYDON",
+          "source_label": "Croydon",
+          "lat": -37.796367,
+          "lon": 145.280525,
+          "pfi": 1300,
+          "name_id": 100891,
+          "feature_id": "locality_point.432",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Lilydale",
+          "canonical_name": "LILYDALE",
+          "source_label": "Lilydale",
+          "lat": -37.7577,
+          "lon": 145.349529,
+          "pfi": 4631,
+          "name_id": 101843,
+          "feature_id": "locality_point.3640",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Dandenong": {
+      "rental_region": "South Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Dandenong",
+          "canonical_name": "DANDENONG",
+          "source_label": "Dandenong",
+          "lat": -37.986423,
+          "lon": 145.213471,
+          "pfi": 2672,
+          "name_id": 100920,
+          "feature_id": "locality_point.1471",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Dandenong North-Endeavour Hills": {
+      "rental_region": "South Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Dandenong North",
+          "canonical_name": "DANDENONG NORTH",
+          "source_label": "Dandenong North",
+          "lat": -37.959311,
+          "lon": 145.208437,
+          "pfi": 1329,
+          "name_id": 100921,
+          "feature_id": "locality_point.458",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Endeavour Hills",
+          "canonical_name": "ENDEAVOUR HILLS",
+          "source_label": "Endeavour Hills",
+          "lat": -37.977095,
+          "lon": 145.252406,
+          "pfi": 1124,
+          "name_id": 101113,
+          "feature_id": "locality_point.263",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Docklands": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Docklands",
+          "canonical_name": "DOCKLANDS",
+          "source_label": "Docklands",
+          "lat": -37.814893,
+          "lon": 144.940633,
+          "pfi": 2751,
+          "name_id": 100986,
+          "feature_id": "locality_point.1686",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Doncaster East-Donvale": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Doncaster East",
+          "canonical_name": "DONCASTER EAST",
+          "source_label": "Doncaster East",
+          "lat": -37.788189,
+          "lon": 145.156935,
+          "pfi": 1049,
+          "name_id": 100992,
+          "feature_id": "locality_point.189",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Donvale",
+          "canonical_name": "DONVALE",
+          "source_label": "Donvale",
+          "lat": -37.797481,
+          "lon": 145.174875,
+          "pfi": 1051,
+          "name_id": 100994,
+          "feature_id": "locality_point.191",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Dromana-Portsea": {
+      "rental_region": "Mornington Peninsula",
+      "anchors": [
+        {
+          "name": "Dromana",
+          "canonical_name": "DROMANA",
+          "source_label": "Dromana",
+          "lat": -38.338326,
+          "lon": 144.964594,
+          "pfi": 1063,
+          "name_id": 101012,
+          "feature_id": "locality_point.203",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Portsea",
+          "canonical_name": "PORTSEA",
+          "source_label": "Portsea",
+          "lat": -38.32018,
+          "lon": 144.713468,
+          "pfi": 2348,
+          "name_id": 102547,
+          "feature_id": "locality_point.1299",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "East Brunswick": {
+      "rental_region": "North Western Melbourne",
+      "anchors": [
+        {
+          "name": "Brunswick East",
+          "canonical_name": "BRUNSWICK EAST",
+          "source_label": "East Brunswick",
+          "lat": -37.769953,
+          "lon": 144.979147,
+          "pfi": 2580,
+          "name_id": 100527,
+          "feature_id": "locality_point.1661",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "Source label 'East Brunswick' mapped explicitly to 'Brunswick East'.",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "East Hawthorn": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Hawthorn East",
+          "canonical_name": "HAWTHORN EAST",
+          "source_label": "East Hawthorn",
+          "lat": -37.830629,
+          "lon": 145.05021,
+          "pfi": 2441,
+          "name_id": 101437,
+          "feature_id": "locality_point.1388",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "Source label 'East Hawthorn' mapped explicitly to 'Hawthorn East'.",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "East Melbourne": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "East Melbourne",
+          "canonical_name": "EAST MELBOURNE",
+          "source_label": "East Melbourne",
+          "lat": -37.813306,
+          "lon": 144.984781,
+          "pfi": 3276,
+          "name_id": 101063,
+          "feature_id": "locality_point.2190",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "East St Kilda": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "St Kilda East",
+          "canonical_name": "ST KILDA EAST",
+          "source_label": "East St Kilda",
+          "lat": -37.869688,
+          "lon": 145.003623,
+          "pfi": 4022,
+          "name_id": 102817,
+          "feature_id": "locality_point.3050",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "Source label 'East St Kilda' mapped explicitly to 'St Kilda East'.",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Echuca": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Echuca",
+          "canonical_name": "ECHUCA",
+          "source_label": "Echuca",
+          "lat": -36.134598,
+          "lon": 144.754123,
+          "pfi": 3277,
+          "name_id": 101071,
+          "feature_id": "locality_point.2191",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Elsternwick": {
+      "rental_region": "Southern Melbourne",
+      "anchors": [
+        {
+          "name": "Elsternwick",
+          "canonical_name": "ELSTERNWICK",
+          "source_label": "Elsternwick",
+          "lat": -37.886655,
+          "lon": 145.005524,
+          "pfi": 1118,
+          "name_id": 101101,
+          "feature_id": "locality_point.4168",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Eltham-Research-Montmorency": {
+      "rental_region": "North Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Eltham",
+          "canonical_name": "ELTHAM",
+          "source_label": "Eltham",
+          "lat": -37.718645,
+          "lon": 145.147314,
+          "pfi": 1119,
+          "name_id": 101103,
+          "feature_id": "locality_point.258",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Research",
+          "canonical_name": "RESEARCH",
+          "source_label": "Research",
+          "lat": -37.707446,
+          "lon": 145.18049,
+          "pfi": 4203,
+          "name_id": 102605,
+          "feature_id": "locality_point.2949",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Montmorency",
+          "canonical_name": "MONTMORENCY",
+          "source_label": "Montmorency",
+          "lat": -37.719205,
+          "lon": 145.125745,
+          "pfi": 4489,
+          "name_id": 102114,
+          "feature_id": "locality_point.3361",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Elwood": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Elwood",
+          "canonical_name": "ELWOOD",
+          "source_label": "Elwood",
+          "lat": -37.883624,
+          "lon": 144.986276,
+          "pfi": 1120,
+          "name_id": 101106,
+          "feature_id": "locality_point.259",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Essendon": {
+      "rental_region": "North Western Melbourne",
+      "anchors": [
+        {
+          "name": "Essendon",
+          "canonical_name": "ESSENDON",
+          "source_label": "Essendon",
+          "lat": -37.751611,
+          "lon": 144.909277,
+          "pfi": 1135,
+          "name_id": 101127,
+          "feature_id": "locality_point.273",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Fairfield-Alphington": {
+      "rental_region": "North Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Fairfield",
+          "canonical_name": "FAIRFIELD",
+          "source_label": "Fairfield",
+          "lat": -37.778422,
+          "lon": 145.018712,
+          "pfi": 2721,
+          "name_id": 101145,
+          "feature_id": "locality_point.1518",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Alphington",
+          "canonical_name": "ALPHINGTON",
+          "source_label": "Alphington",
+          "lat": -37.780104,
+          "lon": 145.031768,
+          "pfi": 2759,
+          "name_id": 100153,
+          "feature_id": "locality_point.1693",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Ferntree Gully": {
+      "rental_region": "Outer Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Ferntree Gully",
+          "canonical_name": "FERNTREE GULLY",
+          "source_label": "Ferntree Gully",
+          "lat": -37.879317,
+          "lon": 145.283145,
+          "pfi": 2725,
+          "name_id": 101165,
+          "feature_id": "locality_point.1521",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Fitzroy": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Fitzroy",
+          "canonical_name": "FITZROY",
+          "source_label": "Fitzroy",
+          "lat": -37.800598,
+          "lon": 144.979448,
+          "pfi": 1173,
+          "name_id": 101172,
+          "feature_id": "locality_point.307",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Fitzroy North-Clifton Hill": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Fitzroy North",
+          "canonical_name": "FITZROY NORTH",
+          "source_label": "Fitzroy North",
+          "lat": -37.786225,
+          "lon": 144.98211,
+          "pfi": 1174,
+          "name_id": 101174,
+          "feature_id": "locality_point.308",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Clifton Hill",
+          "canonical_name": "CLIFTON HILL",
+          "source_label": "Clifton Hill",
+          "lat": -37.789218,
+          "lon": 144.999062,
+          "pfi": 1198,
+          "name_id": 100767,
+          "feature_id": "locality_point.331",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Flemington-Kensington": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Flemington",
+          "canonical_name": "FLEMINGTON",
+          "source_label": "Flemington",
+          "lat": -37.787583,
+          "lon": 144.928568,
+          "pfi": 1177,
+          "name_id": 101178,
+          "feature_id": "locality_point.310",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Kensington",
+          "canonical_name": "KENSINGTON",
+          "source_label": "Kensington",
+          "lat": -37.794286,
+          "lon": 144.92738,
+          "pfi": 4821,
+          "name_id": 101640,
+          "feature_id": "locality_point.3542",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Flora Hill-Bendigo East": {
+      "rental_region": "Bendigo",
+      "anchors": [
+        {
+          "name": "Flora Hill",
+          "canonical_name": "FLORA HILL",
+          "source_label": "Flora Hill",
+          "lat": -36.779526,
+          "lon": 144.300731,
+          "pfi": 1179,
+          "name_id": 101181,
+          "feature_id": "locality_point.312",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "East Bendigo",
+          "canonical_name": "EAST BENDIGO",
+          "source_label": "Bendigo East",
+          "lat": -36.752765,
+          "lon": 144.312869,
+          "pfi": 1095,
+          "name_id": 101061,
+          "feature_id": "locality_point.235",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "Source label 'Bendigo East' mapped explicitly to 'East Bendigo'.",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Footscray": {
+      "rental_region": "Outer Western Melbourne",
+      "anchors": [
+        {
+          "name": "Footscray",
+          "canonical_name": "FOOTSCRAY",
+          "source_label": "Footscray",
+          "lat": -37.800121,
+          "lon": 144.899628,
+          "pfi": 2730,
+          "name_id": 101188,
+          "feature_id": "locality_point.1526",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Frankston": {
+      "rental_region": "Mornington Peninsula",
+      "anchors": [
+        {
+          "name": "Frankston",
+          "canonical_name": "FRANKSTON",
+          "source_label": "Frankston",
+          "lat": -38.15823,
+          "lon": 145.1351,
+          "pfi": 5159,
+          "name_id": 101201,
+          "feature_id": "locality_point.4149",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Geelong-Newcombe": {
+      "rental_region": "Geelong",
+      "anchors": [
+        {
+          "name": "Geelong",
+          "canonical_name": "GEELONG",
+          "source_label": "Geelong",
+          "lat": -38.159681,
+          "lon": 144.364716,
+          "pfi": 5185,
+          "name_id": 101227,
+          "feature_id": "locality_point.3894",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Newcomb",
+          "canonical_name": "NEWCOMB",
+          "source_label": "Newcombe",
+          "lat": -38.164845,
+          "lon": 144.394202,
+          "pfi": 4314,
+          "name_id": 102331,
+          "feature_id": "locality_point.3192",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "Source label 'Newcombe' mapped explicitly to 'Newcomb'.",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Gladstone Park-Tullamarine": {
+      "rental_region": "North Western Melbourne",
+      "anchors": [
+        {
+          "name": "Gladstone Park",
+          "canonical_name": "GLADSTONE PARK",
+          "source_label": "Gladstone Park",
+          "lat": -37.688424,
+          "lon": 144.88479,
+          "pfi": 3203,
+          "name_id": 101259,
+          "feature_id": "locality_point.2121",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Tullamarine",
+          "canonical_name": "TULLAMARINE",
+          "source_label": "Tullamarine",
+          "lat": -37.698923,
+          "lon": 144.885807,
+          "pfi": 3909,
+          "name_id": 103108,
+          "feature_id": "locality_point.2801",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Glen Waverley-Mulgrave": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Glen Waverley",
+          "canonical_name": "GLEN WAVERLEY",
+          "source_label": "Glen Waverley",
+          "lat": -37.881154,
+          "lon": 145.165989,
+          "pfi": 5209,
+          "name_id": 101271,
+          "feature_id": "locality_point.3917",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Mulgrave",
+          "canonical_name": "MULGRAVE",
+          "source_label": "Mulgrave",
+          "lat": -37.919926,
+          "lon": 145.167302,
+          "pfi": 4578,
+          "name_id": 102219,
+          "feature_id": "locality_point.3449",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Golden Square-Kangaroo Flat": {
+      "rental_region": "Bendigo",
+      "anchors": [
+        {
+          "name": "Golden Square",
+          "canonical_name": "GOLDEN SQUARE",
+          "source_label": "Golden Square",
+          "lat": -36.77598,
+          "lon": 144.263887,
+          "pfi": 5243,
+          "name_id": 101325,
+          "feature_id": "locality_point.3951",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Kangaroo Flat",
+          "canonical_name": "KANGAROO FLAT",
+          "source_label": "Kangaroo Flat",
+          "lat": -36.796069,
+          "lon": 144.236279,
+          "pfi": 5131,
+          "name_id": 101601,
+          "feature_id": "locality_point.4122",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Hamilton": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Hamilton",
+          "canonical_name": "HAMILTON",
+          "source_label": "Hamilton",
+          "lat": -37.738745,
+          "lon": 142.022832,
+          "pfi": 5320,
+          "name_id": 101412,
+          "feature_id": "locality_point.4166",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Hampton-Beaumaris": {
+      "rental_region": "Southern Melbourne",
+      "anchors": [
+        {
+          "name": "Hampton",
+          "canonical_name": "HAMPTON",
+          "source_label": "Hampton",
+          "lat": -37.937174,
+          "lon": 145.00871,
+          "pfi": 4976,
+          "name_id": 101414,
+          "feature_id": "locality_point.3834",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Beaumaris",
+          "canonical_name": "BEAUMARIS",
+          "source_label": "Beaumaris",
+          "lat": -37.982805,
+          "lon": 145.042772,
+          "pfi": 1716,
+          "name_id": 100321,
+          "feature_id": "locality_point.128",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Hastings-Flinders": {
+      "rental_region": "Mornington Peninsula",
+      "anchors": [
+        {
+          "name": "Hastings",
+          "canonical_name": "HASTINGS",
+          "source_label": "Hastings",
+          "lat": -38.305954,
+          "lon": 145.188504,
+          "pfi": 2439,
+          "name_id": 101429,
+          "feature_id": "locality_point.1386",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Flinders",
+          "canonical_name": "FLINDERS",
+          "source_label": "Flinders",
+          "lat": -38.474466,
+          "lon": 145.021521,
+          "pfi": 1178,
+          "name_id": 101180,
+          "feature_id": "locality_point.311",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Hawthorn": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Hawthorn",
+          "canonical_name": "HAWTHORN",
+          "source_label": "Hawthorn",
+          "lat": -37.825861,
+          "lon": 145.034429,
+          "pfi": 4995,
+          "name_id": 101436,
+          "feature_id": "locality_point.3851",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Heidelberg-Heidelberg West": {
+      "rental_region": "North Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Heidelberg",
+          "canonical_name": "HEIDELBERG",
+          "source_label": "Heidelberg",
+          "lat": -37.751657,
+          "lon": 145.070445,
+          "pfi": 5010,
+          "name_id": 101454,
+          "feature_id": "locality_point.3863",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Heidelberg West",
+          "canonical_name": "HEIDELBERG WEST",
+          "source_label": "Heidelberg West",
+          "lat": -37.744058,
+          "lon": 145.04681,
+          "pfi": 3297,
+          "name_id": 101456,
+          "feature_id": "locality_point.2768",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Herne Hill-Geelong West": {
+      "rental_region": "Geelong",
+      "anchors": [
+        {
+          "name": "Herne Hill",
+          "canonical_name": "HERNE HILL",
+          "source_label": "Herne Hill",
+          "lat": -38.134496,
+          "lon": 144.326836,
+          "pfi": 2447,
+          "name_id": 101461,
+          "feature_id": "locality_point.843",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Geelong West",
+          "canonical_name": "GEELONG WEST",
+          "source_label": "Geelong West",
+          "lat": -38.141031,
+          "lon": 144.336865,
+          "pfi": 5186,
+          "name_id": 101228,
+          "feature_id": "locality_point.3895",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Horsham": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Horsham",
+          "canonical_name": "HORSHAM",
+          "source_label": "Horsham",
+          "lat": -36.711301,
+          "lon": 142.202743,
+          "pfi": 5043,
+          "name_id": 101500,
+          "feature_id": "locality_point.4034",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Ivanhoe-Ivanhoe East": {
+      "rental_region": "North Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Ivanhoe",
+          "canonical_name": "IVANHOE",
+          "source_label": "Ivanhoe",
+          "lat": -37.769262,
+          "lon": 145.045011,
+          "pfi": 5079,
+          "name_id": 101548,
+          "feature_id": "locality_point.4070",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Ivanhoe East",
+          "canonical_name": "IVANHOE EAST",
+          "source_label": "Ivanhoe East",
+          "lat": -37.772321,
+          "lon": 145.066502,
+          "pfi": 2465,
+          "name_id": 101549,
+          "feature_id": "locality_point.1550",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Keilor": {
+      "rental_region": "North Western Melbourne",
+      "anchors": [
+        {
+          "name": "Keilor",
+          "canonical_name": "KEILOR",
+          "source_label": "Keilor",
+          "lat": -37.715906,
+          "lon": 144.828603,
+          "pfi": 2488,
+          "name_id": 101624,
+          "feature_id": "locality_point.1574",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Keilor East-Avondale Heights": {
+      "rental_region": "Outer Western Melbourne",
+      "anchors": [
+        {
+          "name": "Keilor East",
+          "canonical_name": "KEILOR EAST",
+          "source_label": "Keilor East",
+          "lat": -37.745392,
+          "lon": 144.864057,
+          "pfi": 4813,
+          "name_id": 101628,
+          "feature_id": "locality_point.3535",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Avondale Heights",
+          "canonical_name": "AVONDALE HEIGHTS",
+          "source_label": "Avondale Heights",
+          "lat": -37.759804,
+          "lon": 144.863642,
+          "pfi": 1798,
+          "name_id": 100215,
+          "feature_id": "locality_point.771",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Kew": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Kew",
+          "canonical_name": "KEW",
+          "source_label": "Kew",
+          "lat": -37.805162,
+          "lon": 145.036114,
+          "pfi": 4830,
+          "name_id": 101649,
+          "feature_id": "locality_point.3550",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Lara": {
+      "rental_region": "Geelong",
+      "anchors": [
+        {
+          "name": "Lara",
+          "canonical_name": "LARA",
+          "source_label": "Lara",
+          "lat": -38.021015,
+          "lon": 144.40956,
+          "pfi": 4949,
+          "name_id": 101801,
+          "feature_id": "locality_point.3808",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Malvern": {
+      "rental_region": "Southern Melbourne",
+      "anchors": [
+        {
+          "name": "Malvern",
+          "canonical_name": "MALVERN",
+          "source_label": "Malvern",
+          "lat": -37.857426,
+          "lon": 145.035864,
+          "pfi": 4698,
+          "name_id": 101941,
+          "feature_id": "locality_point.3703",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Malvern East": {
+      "rental_region": "Southern Melbourne",
+      "anchors": [
+        {
+          "name": "Malvern East",
+          "canonical_name": "MALVERN EAST",
+          "source_label": "Malvern East",
+          "lat": -37.871221,
+          "lon": 145.052551,
+          "pfi": 4699,
+          "name_id": 101942,
+          "feature_id": "locality_point.3704",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Melton": {
+      "rental_region": "Outer Western Melbourne",
+      "anchors": [
+        {
+          "name": "Melton",
+          "canonical_name": "MELTON",
+          "source_label": "Melton",
+          "lat": -37.682229,
+          "lon": 144.580132,
+          "pfi": 4753,
+          "name_id": 102003,
+          "feature_id": "locality_point.3477",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Mentone-Parkdale-Mordialloc": {
+      "rental_region": "Southern Melbourne",
+      "anchors": [
+        {
+          "name": "Mentone",
+          "canonical_name": "MENTONE",
+          "source_label": "Mentone",
+          "lat": -37.985039,
+          "lon": 145.068901,
+          "pfi": 4759,
+          "name_id": 102009,
+          "feature_id": "locality_point.3483",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Parkdale",
+          "canonical_name": "PARKDALE",
+          "source_label": "Parkdale",
+          "lat": -37.991642,
+          "lon": 145.086946,
+          "pfi": 1927,
+          "name_id": 102455,
+          "feature_id": "locality_point.1029",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Mordialloc",
+          "canonical_name": "MORDIALLOC",
+          "source_label": "Mordialloc",
+          "lat": -37.998941,
+          "lon": 145.092451,
+          "pfi": 2257,
+          "name_id": 102142,
+          "feature_id": "locality_point.1209",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Mildura": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Mildura",
+          "canonical_name": "MILDURA",
+          "source_label": "Mildura",
+          "lat": -34.192632,
+          "lon": 142.157158,
+          "pfi": 4787,
+          "name_id": 102049,
+          "feature_id": "locality_point.3511",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Mill Park-Epping": {
+      "rental_region": "North Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Mill Park",
+          "canonical_name": "MILL PARK",
+          "source_label": "Mill Park",
+          "lat": -37.671316,
+          "lon": 145.062324,
+          "pfi": 4789,
+          "name_id": 102050,
+          "feature_id": "locality_point.3513",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Epping",
+          "canonical_name": "EPPING",
+          "source_label": "Epping",
+          "lat": -37.645549,
+          "lon": 145.030126,
+          "pfi": 2715,
+          "name_id": 101119,
+          "feature_id": "locality_point.1512",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Moe-Newborough": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Moe",
+          "canonical_name": "MOE",
+          "source_label": "Moe",
+          "lat": -38.184222,
+          "lon": 146.259088,
+          "pfi": 4475,
+          "name_id": 102091,
+          "feature_id": "locality_point.3348",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Newborough",
+          "canonical_name": "NEWBOROUGH",
+          "source_label": "Newborough",
+          "lat": -38.187137,
+          "lon": 146.293315,
+          "pfi": 4311,
+          "name_id": 102328,
+          "feature_id": "locality_point.3189",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Moonee Ponds-Ascot Vale": {
+      "rental_region": "North Western Melbourne",
+      "anchors": [
+        {
+          "name": "Moonee Ponds",
+          "canonical_name": "MOONEE PONDS",
+          "source_label": "Moonee Ponds",
+          "lat": -37.765323,
+          "lon": 144.920243,
+          "pfi": 4495,
+          "name_id": 102123,
+          "feature_id": "locality_point.3366",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Ascot Vale",
+          "canonical_name": "ASCOT VALE",
+          "source_label": "Ascot Vale",
+          "lat": -37.778814,
+          "lon": 144.918729,
+          "pfi": 1787,
+          "name_id": 100200,
+          "feature_id": "locality_point.760",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Morwell": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Morwell",
+          "canonical_name": "MORWELL",
+          "source_label": "Morwell",
+          "lat": -38.234649,
+          "lon": 146.410545,
+          "pfi": 4525,
+          "name_id": 102152,
+          "feature_id": "locality_point.3396",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Mount Clear-Buninyong": {
+      "rental_region": "Ballarat",
+      "anchors": [
+        {
+          "name": "Mount Clear",
+          "canonical_name": "MOUNT CLEAR",
+          "source_label": "Mount Clear",
+          "lat": -37.604676,
+          "lon": 143.867384,
+          "pfi": 4540,
+          "name_id": 102169,
+          "feature_id": "locality_point.3411",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Buninyong",
+          "canonical_name": "BUNINYONG",
+          "source_label": "Buninyong",
+          "lat": -37.649272,
+          "lon": 143.886098,
+          "pfi": 1403,
+          "name_id": 100581,
+          "feature_id": "locality_point.529",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Mount Waverley": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Mount Waverley",
+          "canonical_name": "MOUNT WAVERLEY",
+          "source_label": "Mount Waverley",
+          "lat": -37.876997,
+          "lon": 145.130847,
+          "pfi": 2272,
+          "name_id": 102205,
+          "feature_id": "locality_point.1224",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Mt Eliza-Mornington-Mt Martha": {
+      "rental_region": "Mornington Peninsula",
+      "anchors": [
+        {
+          "name": "Mount Eliza",
+          "canonical_name": "MOUNT ELIZA",
+          "source_label": "Mt Eliza",
+          "lat": -38.18908,
+          "lon": 145.092067,
+          "pfi": 4549,
+          "name_id": 102182,
+          "feature_id": "locality_point.3420",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "Source label 'Mt Eliza' mapped explicitly to 'Mount Eliza'.",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Mornington",
+          "canonical_name": "MORNINGTON",
+          "source_label": "Mornington",
+          "lat": -38.223362,
+          "lon": 145.039768,
+          "pfi": 2259,
+          "name_id": 102145,
+          "feature_id": "locality_point.1211",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Mount Martha",
+          "canonical_name": "MOUNT MARTHA",
+          "source_label": "Mt Martha",
+          "lat": -38.267152,
+          "lon": 145.018018,
+          "pfi": 4557,
+          "name_id": 102192,
+          "feature_id": "locality_point.3428",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "Source label 'Mt Martha' mapped explicitly to 'Mount Martha'.",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Murrumbeena-Hughesdale": {
+      "rental_region": "Southern Melbourne",
+      "anchors": [
+        {
+          "name": "Murrumbeena",
+          "canonical_name": "MURRUMBEENA",
+          "source_label": "Murrumbeena",
+          "lat": -37.898582,
+          "lon": 145.0723,
+          "pfi": 1923,
+          "name_id": 102244,
+          "feature_id": "locality_point.1025",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Hughesdale",
+          "canonical_name": "HUGHESDALE",
+          "source_label": "Hughesdale",
+          "lat": -37.896075,
+          "lon": 145.080502,
+          "pfi": 2757,
+          "name_id": 101509,
+          "feature_id": "locality_point.4225",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Narre Warren-Hampton Park": {
+      "rental_region": "South Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Narre Warren",
+          "canonical_name": "NARRE WARREN",
+          "source_label": "Narre Warren",
+          "lat": -38.02746,
+          "lon": 145.307035,
+          "pfi": 2292,
+          "name_id": 102295,
+          "feature_id": "locality_point.1244",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Hampton Park",
+          "canonical_name": "HAMPTON PARK",
+          "source_label": "Hampton Park",
+          "lat": -38.029481,
+          "lon": 145.260276,
+          "pfi": 4977,
+          "name_id": 101416,
+          "feature_id": "locality_point.3835",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Newport-Spotswood": {
+      "rental_region": "Outer Western Melbourne",
+      "anchors": [
+        {
+          "name": "Newport",
+          "canonical_name": "NEWPORT",
+          "source_label": "Newport",
+          "lat": -37.842177,
+          "lon": 144.883994,
+          "pfi": 4321,
+          "name_id": 102340,
+          "feature_id": "locality_point.3198",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Spotswood",
+          "canonical_name": "SPOTSWOOD",
+          "source_label": "Spotswood",
+          "lat": -37.830509,
+          "lon": 144.8866,
+          "pfi": 4000,
+          "name_id": 102792,
+          "feature_id": "locality_point.2886",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Newtown": {
+      "rental_region": "Geelong",
+      "anchors": [
+        {
+          "name": "Newtown",
+          "canonical_name": "NEWTOWN (GEELONG)",
+          "source_label": "Newtown",
+          "lat": -38.145533,
+          "lon": 144.336701,
+          "pfi": 4324,
+          "name_id": 102344,
+          "feature_id": "locality_point.3201",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "Source label 'Newtown' mapped explicitly to 'Newtown (Geelong)'.",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Noble Park": {
+      "rental_region": "South Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Noble Park",
+          "canonical_name": "NOBLE PARK",
+          "source_label": "Noble Park",
+          "lat": -37.966929,
+          "lon": 145.176378,
+          "pfi": 2306,
+          "name_id": 102360,
+          "feature_id": "locality_point.1257",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "North Bendigo": {
+      "rental_region": "Bendigo",
+      "anchors": [
+        {
+          "name": "North Bendigo",
+          "canonical_name": "NORTH BENDIGO",
+          "source_label": "North Bendigo",
+          "lat": -36.744,
+          "lon": 144.28406,
+          "pfi": 4348,
+          "name_id": 102372,
+          "feature_id": "locality_point.3224",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "North Geelong": {
+      "rental_region": "Geelong",
+      "anchors": [
+        {
+          "name": "North Geelong",
+          "canonical_name": "NORTH GEELONG",
+          "source_label": "North Geelong",
+          "lat": -38.114409,
+          "lon": 144.35494,
+          "pfi": 4350,
+          "name_id": 102374,
+          "feature_id": "locality_point.3226",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "North Melbourne-West Melbourne": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "North Melbourne",
+          "canonical_name": "NORTH MELBOURNE",
+          "source_label": "North Melbourne",
+          "lat": -37.799128,
+          "lon": 144.946551,
+          "pfi": 4351,
+          "name_id": 102375,
+          "feature_id": "locality_point.3227",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "West Melbourne",
+          "canonical_name": "WEST MELBOURNE",
+          "source_label": "West Melbourne",
+          "lat": -37.810619,
+          "lon": 144.933739,
+          "pfi": 3420,
+          "name_id": 103302,
+          "feature_id": "locality_point.2328",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Northcote": {
+      "rental_region": "North Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Northcote",
+          "canonical_name": "NORTHCOTE",
+          "source_label": "Northcote",
+          "lat": -37.773081,
+          "lon": 145.004039,
+          "pfi": 4354,
+          "name_id": 102381,
+          "feature_id": "locality_point.3230",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Nunawading-Mitcham": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Nunawading",
+          "canonical_name": "NUNAWADING",
+          "source_label": "Nunawading",
+          "lat": -37.817335,
+          "lon": 145.176658,
+          "pfi": 4369,
+          "name_id": 102396,
+          "feature_id": "locality_point.3245",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Mitcham",
+          "canonical_name": "MITCHAM",
+          "source_label": "Mitcham",
+          "lat": -37.81765,
+          "lon": 145.1971,
+          "pfi": 2243,
+          "name_id": 102076,
+          "feature_id": "locality_point.1195",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Oak Park-Glenroy-Fawkner": {
+      "rental_region": "North Western Melbourne",
+      "anchors": [
+        {
+          "name": "Oak Park",
+          "canonical_name": "OAK PARK",
+          "source_label": "Oak Park",
+          "lat": -37.718444,
+          "lon": 144.919286,
+          "pfi": 4378,
+          "name_id": 102411,
+          "feature_id": "locality_point.3254",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Glenroy",
+          "canonical_name": "GLENROY",
+          "source_label": "Glenroy",
+          "lat": -37.705914,
+          "lon": 144.924174,
+          "pfi": 5233,
+          "name_id": 101312,
+          "feature_id": "locality_point.3941",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Fawkner",
+          "canonical_name": "FAWKNER",
+          "source_label": "Fawkner",
+          "lat": -37.706684,
+          "lon": 144.96839,
+          "pfi": 2723,
+          "name_id": 101155,
+          "feature_id": "locality_point.1520",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Ocean Grove-Barwon Heads": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Ocean Grove",
+          "canonical_name": "OCEAN GROVE",
+          "source_label": "Ocean Grove",
+          "lat": -38.253199,
+          "lon": 144.521311,
+          "pfi": 4385,
+          "name_id": 102420,
+          "feature_id": "locality_point.3261",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Barwon Heads",
+          "canonical_name": "BARWON HEADS",
+          "source_label": "Barwon Heads",
+          "lat": -38.279604,
+          "lon": 144.491836,
+          "pfi": 1868,
+          "name_id": 100296,
+          "feature_id": "locality_point.835",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Pakenham": {
+      "rental_region": "South Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Pakenham",
+          "canonical_name": "PAKENHAM",
+          "source_label": "Pakenham",
+          "lat": -38.075776,
+          "lon": 145.47921,
+          "pfi": 4410,
+          "name_id": 102444,
+          "feature_id": "locality_point.3286",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Pascoe Vale-Coburg North": {
+      "rental_region": "North Western Melbourne",
+      "anchors": [
+        {
+          "name": "Pascoe Vale",
+          "canonical_name": "PASCOE VALE",
+          "source_label": "Pascoe Vale",
+          "lat": -37.726949,
+          "lon": 144.94174,
+          "pfi": 2330,
+          "name_id": 102461,
+          "feature_id": "locality_point.1281",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Coburg North",
+          "canonical_name": "COBURG NORTH",
+          "source_label": "Coburg North",
+          "lat": -37.726364,
+          "lon": 144.95991,
+          "pfi": 2641,
+          "name_id": 100793,
+          "feature_id": "locality_point.1440",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Port Melbourne": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Port Melbourne",
+          "canonical_name": "PORT MELBOURNE",
+          "source_label": "Port Melbourne",
+          "lat": -37.83682,
+          "lon": 144.937553,
+          "pfi": 4138,
+          "name_id": 102541,
+          "feature_id": "locality_point.4267",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Portland": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Portland",
+          "canonical_name": "PORTLAND",
+          "source_label": "Portland",
+          "lat": -38.340097,
+          "lon": 141.600984,
+          "pfi": 4142,
+          "name_id": 102544,
+          "feature_id": "locality_point.3166",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Prahran-Windsor": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Prahran",
+          "canonical_name": "PRAHRAN",
+          "source_label": "Prahran",
+          "lat": -37.848552,
+          "lon": 144.993595,
+          "pfi": 2350,
+          "name_id": 102553,
+          "feature_id": "locality_point.1301",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Windsor",
+          "canonical_name": "WINDSOR",
+          "source_label": "Windsor",
+          "lat": -37.854368,
+          "lon": 144.992697,
+          "pfi": 2753,
+          "name_id": 103353,
+          "feature_id": "locality_point.1688",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Preston": {
+      "rental_region": "North Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Preston",
+          "canonical_name": "PRESTON",
+          "source_label": "Preston",
+          "lat": -37.743413,
+          "lon": 145.008241,
+          "pfi": 4154,
+          "name_id": 102556,
+          "feature_id": "locality_point.3178",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Reservoir": {
+      "rental_region": "North Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Reservoir",
+          "canonical_name": "RESERVOIR",
+          "source_label": "Reservoir",
+          "lat": -37.712843,
+          "lon": 145.012463,
+          "pfi": 2365,
+          "name_id": 102606,
+          "feature_id": "locality_point.1315",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Richmond-Burnley": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Richmond",
+          "canonical_name": "RICHMOND",
+          "source_label": "Richmond",
+          "lat": -37.823447,
+          "lon": 144.998138,
+          "pfi": 4209,
+          "name_id": 102617,
+          "feature_id": "locality_point.2955",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Burnley",
+          "canonical_name": "BURNLEY",
+          "source_label": "Burnley",
+          "lat": -37.828385,
+          "lon": 145.013207,
+          "pfi": 1409,
+          "name_id": 100591,
+          "feature_id": "locality_point.535",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Ringwood": {
+      "rental_region": "Outer Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Ringwood",
+          "canonical_name": "RINGWOOD",
+          "source_label": "Ringwood",
+          "lat": -37.809141,
+          "lon": 145.230248,
+          "pfi": 3370,
+          "name_id": 102622,
+          "feature_id": "locality_point.2281",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Rowville": {
+      "rental_region": "Outer Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Rowville",
+          "canonical_name": "ROWVILLE",
+          "source_label": "Rowville",
+          "lat": -37.937099,
+          "lon": 145.229459,
+          "pfi": 4245,
+          "name_id": 102661,
+          "feature_id": "locality_point.2991",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Sale-Maffra": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Sale",
+          "canonical_name": "SALE",
+          "source_label": "Sale",
+          "lat": -38.103624,
+          "lon": 147.069722,
+          "pfi": 4260,
+          "name_id": 102684,
+          "feature_id": "locality_point.3006",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Maffra",
+          "canonical_name": "MAFFRA",
+          "source_label": "Maffra",
+          "lat": -37.963943,
+          "lon": 146.984208,
+          "pfi": 2552,
+          "name_id": 101923,
+          "feature_id": "locality_point.1636",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Seaford-Carrum Downs": {
+      "rental_region": "Mornington Peninsula",
+      "anchors": [
+        {
+          "name": "Seaford",
+          "canonical_name": "SEAFORD",
+          "source_label": "Seaford",
+          "lat": -38.105011,
+          "lon": 145.131892,
+          "pfi": 4278,
+          "name_id": 102710,
+          "feature_id": "locality_point.3022",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Carrum Downs",
+          "canonical_name": "CARRUM DOWNS",
+          "source_label": "Carrum Downs",
+          "lat": -38.095818,
+          "lon": 145.177739,
+          "pfi": 3256,
+          "name_id": 100695,
+          "feature_id": "locality_point.2172",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Sebastopol-Delacombe": {
+      "rental_region": "Ballarat",
+      "anchors": [
+        {
+          "name": "Sebastopol",
+          "canonical_name": "SEBASTOPOL",
+          "source_label": "Sebastopol",
+          "lat": -37.596303,
+          "lon": 143.841016,
+          "pfi": 3943,
+          "name_id": 102717,
+          "feature_id": "locality_point.2833",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Delacombe",
+          "canonical_name": "DELACOMBE",
+          "source_label": "Delacombe",
+          "lat": -37.581461,
+          "lon": 143.821203,
+          "pfi": 1358,
+          "name_id": 100945,
+          "feature_id": "locality_point.484",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Seymour": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Seymour",
+          "canonical_name": "SEYMOUR",
+          "source_label": "Seymour",
+          "lat": -37.025469,
+          "lon": 145.140686,
+          "pfi": 3950,
+          "name_id": 102727,
+          "feature_id": "locality_point.2840",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Shepparton": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Shepparton",
+          "canonical_name": "SHEPPARTON",
+          "source_label": "Shepparton",
+          "lat": -36.380299,
+          "lon": 145.403654,
+          "pfi": 3963,
+          "name_id": 102741,
+          "feature_id": "locality_point.2851",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "South Melbourne": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "South Melbourne",
+          "canonical_name": "SOUTH MELBOURNE",
+          "source_label": "South Melbourne",
+          "lat": -37.834514,
+          "lon": 144.960342,
+          "pfi": 3990,
+          "name_id": 102781,
+          "feature_id": "locality_point.2876",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "South Yarra": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "South Yarra",
+          "canonical_name": "SOUTH YARRA",
+          "source_label": "South Yarra",
+          "lat": -37.839506,
+          "lon": 144.988613,
+          "pfi": 3994,
+          "name_id": 102785,
+          "feature_id": "locality_point.2880",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Southbank": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Southbank",
+          "canonical_name": "SOUTHBANK",
+          "source_label": "Southbank",
+          "lat": -37.824625,
+          "lon": 144.961751,
+          "pfi": 2058,
+          "name_id": 102786,
+          "feature_id": "locality_point.882",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Springvale": {
+      "rental_region": "South Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Springvale",
+          "canonical_name": "SPRINGVALE",
+          "source_label": "Springvale",
+          "lat": -37.946738,
+          "lon": 145.152979,
+          "pfi": 4006,
+          "name_id": 102802,
+          "feature_id": "locality_point.2892",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "St Albans-Deer Park": {
+      "rental_region": "Outer Western Melbourne",
+      "anchors": [
+        {
+          "name": "St Albans",
+          "canonical_name": "ST ALBANS",
+          "source_label": "St Albans",
+          "lat": -37.739507,
+          "lon": 144.78933,
+          "pfi": 4009,
+          "name_id": 102804,
+          "feature_id": "locality_point.2895",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Deer Park",
+          "canonical_name": "DEER PARK",
+          "source_label": "Deer Park",
+          "lat": -37.762518,
+          "lon": 144.767078,
+          "pfi": 1357,
+          "name_id": 100944,
+          "feature_id": "locality_point.483",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "St Kilda": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "St Kilda",
+          "canonical_name": "ST KILDA",
+          "source_label": "St Kilda",
+          "lat": -37.863729,
+          "lon": 144.982271,
+          "pfi": 4021,
+          "name_id": 102815,
+          "feature_id": "locality_point.3049",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Sunbury": {
+      "rental_region": "North Western Melbourne",
+      "anchors": [
+        {
+          "name": "Sunbury",
+          "canonical_name": "SUNBURY",
+          "source_label": "Sunbury",
+          "lat": -37.581261,
+          "lon": 144.713624,
+          "pfi": 4062,
+          "name_id": 102877,
+          "feature_id": "locality_point.3090",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Sunshine": {
+      "rental_region": "Outer Western Melbourne",
+      "anchors": [
+        {
+          "name": "Sunshine",
+          "canonical_name": "SUNSHINE",
+          "source_label": "Sunshine",
+          "lat": -37.78086,
+          "lon": 144.83238,
+          "pfi": 4066,
+          "name_id": 102881,
+          "feature_id": "locality_point.3094",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Swan Hill": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Swan Hill",
+          "canonical_name": "SWAN HILL",
+          "source_label": "Swan Hill",
+          "lat": -35.340703,
+          "lon": 143.55411,
+          "pfi": 2079,
+          "name_id": 102892,
+          "feature_id": "locality_point.903",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Sydenham": {
+      "rental_region": "Outer Western Melbourne",
+      "anchors": [
+        {
+          "name": "Sydenham",
+          "canonical_name": "SYDENHAM",
+          "source_label": "Sydenham",
+          "lat": -37.695278,
+          "lon": 144.765371,
+          "pfi": 4079,
+          "name_id": 102901,
+          "feature_id": "locality_point.3107",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Thomastown-Lalor": {
+      "rental_region": "North Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Thomastown",
+          "canonical_name": "THOMASTOWN",
+          "source_label": "Thomastown",
+          "lat": -37.682235,
+          "lon": 145.014415,
+          "pfi": 2109,
+          "name_id": 103005,
+          "feature_id": "locality_point.932",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Lalor",
+          "canonical_name": "LALOR",
+          "source_label": "Lalor",
+          "lat": -37.667017,
+          "lon": 145.020489,
+          "pfi": 4938,
+          "name_id": 101780,
+          "feature_id": "locality_point.3797",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Thornbury": {
+      "rental_region": "North Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Thornbury",
+          "canonical_name": "THORNBURY",
+          "source_label": "Thornbury",
+          "lat": -37.759607,
+          "lon": 145.006671,
+          "pfi": 3838,
+          "name_id": 103009,
+          "feature_id": "locality_point.2730",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Toorak": {
+      "rental_region": "Inner Melbourne",
+      "anchors": [
+        {
+          "name": "Toorak",
+          "canonical_name": "TOORAK",
+          "source_label": "Toorak",
+          "lat": -37.841828,
+          "lon": 145.019232,
+          "pfi": 3876,
+          "name_id": 103061,
+          "feature_id": "locality_point.3324",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Torquay": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Torquay",
+          "canonical_name": "TORQUAY",
+          "source_label": "Torquay",
+          "lat": -38.329881,
+          "lon": 144.320812,
+          "pfi": 3881,
+          "name_id": 103066,
+          "feature_id": "locality_point.2773",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Traralgon": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Traralgon",
+          "canonical_name": "TRARALGON",
+          "source_label": "Traralgon",
+          "lat": -38.197347,
+          "lon": 146.533046,
+          "pfi": 3894,
+          "name_id": 103085,
+          "feature_id": "locality_point.2786",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Vermont-Forest Hill-Burwood East": {
+      "rental_region": "Inner Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Vermont",
+          "canonical_name": "VERMONT",
+          "source_label": "Vermont",
+          "lat": -37.838387,
+          "lon": 145.197731,
+          "pfi": 3611,
+          "name_id": 103157,
+          "feature_id": "locality_point.2371",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Forest Hill",
+          "canonical_name": "FOREST HILL",
+          "source_label": "Forest Hill",
+          "lat": -37.841588,
+          "lon": 145.171516,
+          "pfi": 5148,
+          "name_id": 101190,
+          "feature_id": "locality_point.4139",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Burwood East",
+          "canonical_name": "BURWOOD EAST",
+          "source_label": "Burwood East",
+          "lat": -37.852061,
+          "lon": 145.149662,
+          "pfi": 2599,
+          "name_id": 100602,
+          "feature_id": "locality_point.1399",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Wanagaratta": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Wangaratta",
+          "canonical_name": "WANGARATTA",
+          "source_label": "Wanagaratta",
+          "lat": -36.357425,
+          "lon": 146.310221,
+          "pfi": 3657,
+          "name_id": 103214,
+          "feature_id": "locality_point.2415",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "Source label 'Wanagaratta' mapped explicitly to 'Wangaratta'.",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Wantirna-Scoresby": {
+      "rental_region": "Outer Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Wantirna",
+          "canonical_name": "WANTIRNA",
+          "source_label": "Wantirna",
+          "lat": -37.844275,
+          "lon": 145.229409,
+          "pfi": 3659,
+          "name_id": 103219,
+          "feature_id": "locality_point.2417",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Scoresby",
+          "canonical_name": "SCORESBY",
+          "source_label": "Scoresby",
+          "lat": -37.893909,
+          "lon": 145.233906,
+          "pfi": 4274,
+          "name_id": 102702,
+          "feature_id": "locality_point.3019",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Warragul": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Warragul",
+          "canonical_name": "WARRAGUL",
+          "source_label": "Warragul",
+          "lat": -38.157387,
+          "lon": 145.934061,
+          "pfi": 3670,
+          "name_id": 103234,
+          "feature_id": "locality_point.2428",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Warrnambool": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Warrnambool",
+          "canonical_name": "WARRNAMBOOL",
+          "source_label": "Warrnambool",
+          "lat": -38.382711,
+          "lon": 142.484072,
+          "pfi": 3677,
+          "name_id": 103248,
+          "feature_id": "locality_point.2435",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Wendouree-Alfredton": {
+      "rental_region": "Ballarat",
+      "anchors": [
+        {
+          "name": "Wendouree",
+          "canonical_name": "WENDOUREE",
+          "source_label": "Wendouree",
+          "lat": -37.533476,
+          "lon": 143.830708,
+          "pfi": 3705,
+          "name_id": 103288,
+          "feature_id": "locality_point.2463",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Alfredton",
+          "canonical_name": "ALFREDTON",
+          "source_label": "Alfredton",
+          "lat": -37.55393,
+          "lon": 143.804319,
+          "pfi": 1734,
+          "name_id": 100138,
+          "feature_id": "locality_point.708",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Werribee-Hoppers Crossing": {
+      "rental_region": "Outer Western Melbourne",
+      "anchors": [
+        {
+          "name": "Werribee",
+          "canonical_name": "WERRIBEE",
+          "source_label": "Werribee",
+          "lat": -37.90375,
+          "lon": 144.661597,
+          "pfi": 3711,
+          "name_id": 103295,
+          "feature_id": "locality_point.2469",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Hoppers Crossing",
+          "canonical_name": "HOPPERS CROSSING",
+          "source_label": "Hoppers Crossing",
+          "lat": -37.877428,
+          "lon": 144.697673,
+          "pfi": 5041,
+          "name_id": 101496,
+          "feature_id": "locality_point.4032",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "West Brunswick": {
+      "rental_region": "North Western Melbourne",
+      "anchors": [
+        {
+          "name": "Brunswick West",
+          "canonical_name": "BRUNSWICK WEST",
+          "source_label": "West Brunswick",
+          "lat": -37.761217,
+          "lon": 144.94306,
+          "pfi": 1705,
+          "name_id": 100528,
+          "feature_id": "locality_point.117",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "Source label 'West Brunswick' mapped explicitly to 'Brunswick West'.",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "West Footscray": {
+      "rental_region": "Outer Western Melbourne",
+      "anchors": [
+        {
+          "name": "West Footscray",
+          "canonical_name": "WEST FOOTSCRAY",
+          "source_label": "West Footscray",
+          "lat": -37.797014,
+          "lon": 144.876006,
+          "pfi": 3716,
+          "name_id": 103301,
+          "feature_id": "locality_point.2474",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Whittlesea": {
+      "rental_region": "North Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Whittlesea",
+          "canonical_name": "WHITTLESEA",
+          "source_label": "Whittlesea",
+          "lat": -37.510907,
+          "lon": 145.118523,
+          "pfi": 3739,
+          "name_id": 103320,
+          "feature_id": "locality_point.2638",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Williamstown": {
+      "rental_region": "Outer Western Melbourne",
+      "anchors": [
+        {
+          "name": "Williamstown",
+          "canonical_name": "WILLIAMSTOWN",
+          "source_label": "Williamstown",
+          "lat": -37.862095,
+          "lon": 144.889108,
+          "pfi": 3754,
+          "name_id": 103339,
+          "feature_id": "locality_point.2652",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Wodonga": {
+      "rental_region": "Other Regional Centres",
+      "anchors": [
+        {
+          "name": "Wodonga",
+          "canonical_name": "WODONGA",
+          "source_label": "Wodonga",
+          "lat": -36.124956,
+          "lon": 146.884575,
+          "pfi": 2192,
+          "name_id": 103368,
+          "feature_id": "locality_point.1150",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    },
+    "Yarra Ranges": {
+      "rental_region": "Outer Eastern Melbourne",
+      "anchors": [
+        {
+          "name": "Yarra Glen",
+          "canonical_name": "YARRA GLEN",
+          "source_label": "Yarra Glen",
+          "lat": -37.658909,
+          "lon": 145.374392,
+          "pfi": 3525,
+          "name_id": 103474,
+          "feature_id": "locality_point.2570",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Healesville",
+          "canonical_name": "HEALESVILLE",
+          "source_label": "Healesville",
+          "lat": -37.6563,
+          "lon": 145.518417,
+          "pfi": 3296,
+          "name_id": 101443,
+          "feature_id": "locality_point.2767",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Warburton",
+          "canonical_name": "WARBURTON",
+          "source_label": "Warburton",
+          "lat": -37.755795,
+          "lon": 145.701463,
+          "pfi": 3663,
+          "name_id": 103224,
+          "feature_id": "locality_point.2421",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Belgrave",
+          "canonical_name": "BELGRAVE",
+          "source_label": "Belgrave",
+          "lat": -37.913722,
+          "lon": 145.357423,
+          "pfi": 1536,
+          "name_id": 100327,
+          "feature_id": "locality_point.658",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "regional_references"
+    },
+    "Yarraville-Seddon": {
+      "rental_region": "Outer Western Melbourne",
+      "anchors": [
+        {
+          "name": "Yarraville",
+          "canonical_name": "YARRAVILLE",
+          "source_label": "Yarraville",
+          "lat": -37.816517,
+          "lon": 144.891269,
+          "pfi": 1948,
+          "name_id": 103481,
+          "feature_id": "locality_point.1050",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        },
+        {
+          "name": "Seddon",
+          "canonical_name": "SEDDON",
+          "source_label": "Seddon",
+          "lat": -37.806839,
+          "lon": 144.891784,
+          "pfi": 2765,
+          "name_id": 102718,
+          "feature_id": "locality_point.1696",
+          "source_url": "https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point",
+          "mapping_note": "",
+          "candidate_count": 1,
+          "selection_rule": "lowest hierarchy, then PFI"
+        }
+      ],
+      "kind": "named_localities"
+    }
+  }
+}
