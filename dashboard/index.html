@@ -72,34 +72,35 @@
         <button type="button" class="reset-button" id="reset-button">Reset filters</button>
       </section>
 
+      <section class="metric-grid" aria-label="Rental metrics for the selected area">
+        <article class="metric-card primary-metric">
+          <p class="metric-label">Median weekly rent<svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#wallet"></use></svg></p>
+          <p class="metric-value" id="rent-value">—</p>
+          <p class="metric-note" id="rent-note">Rolling annual median</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Annual rent change<svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#trending-up"></use></svg></p>
+          <p class="metric-value" id="yoy-value">—</p>
+          <p class="metric-note" id="yoy-note">Same property type, one year earlier</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">New leases<svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#key-round"></use></svg></p>
+          <p class="metric-value" id="leases-value">—</p>
+          <p class="metric-note">Year ending in the selected quarter</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Rent rank<svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#list-ordered"></use></svg></p>
+          <p class="metric-value" id="rank-value">—</p>
+          <p class="metric-note" id="rank-note">Among areas with published rents</p>
+        </article>
+      </section>
+
       <section class="panel neighbourhood-panel" aria-labelledby="neighbourhood-heading">
         <div class="map-stage">
           <h2 id="neighbourhood-heading" class="sr-only">Neighbourhood map</h2>
           <div id="neighbourhood-map" role="region" aria-label="Map of rental areas and nearby places"></div>
           <div class="map-overview">
             <p id="map-rental-context">Rental area: —</p>
-      <section class="metric-grid" aria-label="Rental metrics for the selected area">
-        <article class="metric-card primary-metric">
-          <p class="metric-label">Median weekly rent</p>
-          <p class="metric-value" id="rent-value">—</p>
-          <p class="metric-note" id="rent-note">Rolling annual median</p>
-        </article>
-        <article class="metric-card">
-          <p class="metric-label">Annual rent change</p>
-          <p class="metric-value" id="yoy-value">—</p>
-          <p class="metric-note" id="yoy-note">Same property type, one year earlier</p>
-        </article>
-        <article class="metric-card">
-          <p class="metric-label">New leases</p>
-          <p class="metric-value" id="leases-value">—</p>
-          <p class="metric-note">Year ending in the selected quarter</p>
-        </article>
-        <article class="metric-card">
-          <p class="metric-label">Rent rank</p>
-          <p class="metric-value" id="rank-value">—</p>
-          <p class="metric-note" id="rank-note">Among areas with published rents</p>
-        </article>
-      </section>
           </div>
           <div class="map-actions">
             <button type="button" class="outline-button" id="map-area-locate"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#locate-fixed"></use></svg> Recenter</button>

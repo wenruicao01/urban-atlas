@@ -333,3 +333,80 @@ body:not([data-view="methodology"]) .methodology { display: none; }
   .page-shell { padding-top: 10px; }
   .intro { padding: 11px 0 9px; }
 }
+
+/* Overview summary: metrics row, map left, trends/context right.
+   Neighbourhood Map keeps the full-height map with floating metrics. */
+#dashboard-content { position: relative; }
+body:not([data-view="overview"]):not([data-view="map"]) .metric-grid { display: none; }
+body[data-view="map"] .metric-grid {
+  position: absolute; top: 96px; left: 16px; z-index: 4;
+  width: clamp(158px, 19%, 222px); pointer-events: none;
+}
+body[data-view="overview"] #dashboard-content {
+  grid-template-columns: minmax(0, 1.84fr) minmax(0, 1fr);
+}
+body[data-view="overview"] .filter-panel,
+body[data-view="overview"] .metric-grid { grid-column: 1 / -1; }
+body[data-view="overview"] .metric-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+}
+body[data-view="overview"] .metric-card,
+body[data-view="overview"] .primary-metric { padding: 12px 14px 11px; }
+body[data-view="overview"] .metric-label,
+body[data-view="overview"] .primary-metric .metric-label {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 6px; min-height: 28px;
+}
+body[data-view="overview"] .neighbourhood-panel {
+  grid-column: 1; padding: 14px; border: 1px solid var(--border);
+  background: var(--surface);
+}
+body[data-view="overview"] .analysis-grid {
+  display: grid; grid-column: 2; grid-template-columns: minmax(0, 1fr);
+}
+body[data-view="overview"] .area-summary { grid-column: auto; }
+body[data-view="overview"] #neighbourhood-heading {
+  position: static; width: auto; height: auto; overflow: visible;
+  clip-path: none; white-space: normal;
+  font-size: var(--text-section); font-weight: 650; letter-spacing: -.022em;
+}
+body[data-view="overview"] .map-stage {
+  display: flex; flex-direction: column; border: 0; overflow: visible;
+}
+body[data-view="overview"] #neighbourhood-map {
+  order: 3; height: clamp(420px, 54dvh, 580px);
+  border: 1px solid var(--border); border-radius: 13px;
+}
+body[data-view="overview"] .map-overview { top: 118px; left: 14px; width: auto; }
+body[data-view="overview"] .map-actions {
+  order: 2; position: static; align-items: center; padding: 9px 0 11px;
+}
+body[data-view="overview"] .map-layers { flex: 1; min-width: 0; }
+body[data-view="overview"] .map-layers > summary { display: none; }
+body[data-view="overview"] .map-layer-panel {
+  position: static; width: auto; padding: 0; border: 0;
+  box-shadow: none; background: transparent;
+}
+body[data-view="overview"] .map-layers .map-filters {
+  display: flex; flex-wrap: wrap; gap: 5px;
+}
+body[data-view="overview"] .map-layers .map-filter { width: auto; }
+body[data-view="overview"] .map-layers p { display: none; }
+body[data-view="overview"] #map-area-locate { margin-left: auto; flex: none; }
+body[data-view="overview"] :is(.map-toolbar, .map-controls, .nearby-results,
+  .map-status, .map-source-note, .map-selection, .map-key) { display: none; }
+
+@media (max-width: 1100px) {
+  body[data-view="overview"] #dashboard-content { grid-template-columns: minmax(0, 1fr); }
+  body[data-view="overview"] .neighbourhood-panel,
+  body[data-view="overview"] .analysis-grid { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  body[data-view="map"] .metric-grid {
+    position: static; width: auto; grid-template-columns: 1fr 1fr;
+    pointer-events: auto;
+  }
+  body[data-view="overview"] .metric-grid { grid-template-columns: 1fr 1fr; }
+  body[data-view="overview"] .map-overview { position: absolute; top: 118px; left: 14px; padding: 0; background: transparent; }
+  body[data-view="overview"] #neighbourhood-map { height: 412px; }
+}
