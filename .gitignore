@@ -29,3 +29,7 @@ data/cache/
 
 # dbt credentials
 profiles.yml
+
+# Vercel build output (dashboard/ is copied here at deploy time)
+public/
+.vercel/

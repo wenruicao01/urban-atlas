@@ -1,0 +1,15 @@
+# Runtime dependencies for the Vercel serverless deployment.
+# The local data pipeline keeps using requirements.txt (dbt, loaders, tests);
+# Vercel's Python runtime installs from this file instead, so the deployed
+# function only carries what the dashboard itself needs.
+[project]
+name = "urban-atlas"
+version = "0.1.0"
+description = "Melbourne rental dashboard (Vercel serverless runtime)"
+requires-python = ">=3.12"
+dependencies = [
+    "requests==2.34.2",
+]
+
+[tool.uv]
+package = false

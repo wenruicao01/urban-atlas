@@ -224,12 +224,23 @@ browser URL.
 
 ## Sharing and hosting
 
-The dashboard currently runs locally. The GitHub repository provides the code,
-screenshot and setup instructions. A shareable app link requires a running web
-service because rent, map search and directions use Python endpoints.
+The dashboard deploys to Vercel's free Hobby plan (no credit card): import
+this repository in Vercel and deploy — `vercel.json` serves `dashboard/` as
+static files and runs the Python endpoints under `api/` as serverless
+functions in the Sydney region. The functions reuse the local server's
+routing (`src/vercel_handler.py`) and read the checked-in quarterly snapshot
+`data/processed/rent_v2.csv`, so no hosted database is needed. Runtime
+dependencies come from `pyproject.toml`/`uv.lock` (just `requests`); the
+local pipeline keeps using `requirements.txt`. After updating the data
+locally, commit the refreshed snapshot and Vercel redeploys automatically.
 
-For a short demo, keep the dashboard running and run the following in a second
-terminal on a Mac with Homebrew:
+A Render deployment is also configured (`render.yaml`): a free Python web
+service serving the same CSV snapshot (`URBAN_ATLAS_DATA_SOURCE=csv`), or
+point `DATABASE_URL` at a hosted PostgreSQL with the pipeline's rent model
+instead. Note Render's free service sleeps after 15 minutes without traffic.
+
+For a short local demo, keep the dashboard running and run the following in a
+second terminal on a Mac with Homebrew:
 
 ```bash
 brew install cloudflared
@@ -238,17 +249,7 @@ cloudflared tunnel --url http://127.0.0.1:8501
 
 Share the HTTPS `trycloudflare.com` address printed by the tunnel. Anyone with
 the link can open the dashboard while the Mac, dashboard and tunnel are online.
-Stopping the tunnel ends access. Start a new tunnel to get a new link.
-[Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/).
-
-For a stable portfolio URL, use a Python web service such as Render and a hosted
-PostgreSQL database. Run the pipeline against the hosted database to populate
-the rent model. The current launcher binds to `127.0.0.1`, so a cloud deployment
-needs a server entry point that binds to the host's assigned interface and
-port. Set `DATABASE_URL` through the host's secret settings with a database role
-that has read access to the dashboard's rent model. A hosted HTTPS URL can also
-carry the area, layout and quarter filters. Use a map provider suited to the
-expected public traffic. [Render web services](https://render.com/docs/web-services) ·
+[Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) ·
 [Photon demo usage](https://github.com/komoot/photon#demo-server).
 
 ## Nearby transport, groceries, and landmarks

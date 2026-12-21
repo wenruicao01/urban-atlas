@@ -15,8 +15,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from sqlalchemy import create_engine, text
-from sqlalchemy.engine import Engine
+try:
+    from sqlalchemy import create_engine, text
+    from sqlalchemy.engine import Engine
+except ImportError:  # Serverless CSV deployments do not install SQLAlchemy.
+    create_engine = None
+    text = None
+    Engine = object
 
 if __package__:
     from .area_locations import load_area_locations
@@ -363,6 +368,11 @@ def main():
     use_csv = os.getenv("URBAN_ATLAS_DATA_SOURCE", "").lower() == "csv"
     engine = None
     if not use_csv:
+        if create_engine is None:
+            parser.error(
+                "SQLAlchemy is not installed; set "
+                "URBAN_ATLAS_DATA_SOURCE=csv to serve the snapshot"
+            )
         engine = create_engine(
             normalize_database_url(
                 os.getenv("DATABASE_URL", DEFAULT_DATABASE_URL)

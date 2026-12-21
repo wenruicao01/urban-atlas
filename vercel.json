@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"mkdir -p public && cp -R dashboard/. public/","framework":null,"functions":{"api/**/*.py":{"includeFiles":"{data/processed/rent_v2.csv,data/reference/area_locations.json,src/*.py}","maxDuration":60}},"outputDirectory":"public","regions":["syd1"]}

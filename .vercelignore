@@ -1,0 +1,11 @@
+# Only the dashboard, its API functions, and the published snapshot deploy.
+.venv
+__pycache__
+.pytest_cache
+tests
+docs
+urban_atlas_dbt
+data/raw
+data/cache
+preview_map_first.py
+DEPLOY.md
