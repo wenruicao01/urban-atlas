@@ -12,6 +12,7 @@
     ["#neighbourhood-heading", ["map", "Neighbourhood Map"]],
     ["#trend-heading", ["trends", "Rent Trends"]],
     ["#ranking-heading", ["comparison", "Area Comparison"]],
+    ["#favourites-heading", ["favourites", "Favourites"]],
     ["#commute-heading", ["commute", "Commute Planner"]],
     ["#methodology", ["methodology", "Data & methodology"]]
   ]);

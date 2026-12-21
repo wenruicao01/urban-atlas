@@ -16,7 +16,9 @@ const state = {
   records: [], quarters: [], areas: [], regions: [],
   region: "", area: "Clayton", layout: "flat:2", quarter: "",
   window: 20, compare: true, sort: "median_rent", descending: true,
-  query: "", page: 1, loadedAt: null
+  query: "", page: 1, loadedAt: null,
+  favourites: loadSavedList("urban-atlas-favourites"),
+  compareAreas: loadSavedList("urban-atlas-compare")
 };
 const commuteState = { area: null, requestId: 0 };
 const element = (id) => document.getElementById(id);
@@ -321,7 +323,14 @@ function renderTable() {
       render();
       element("selected-area").scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    areaCell.append(areaButton);
+    const star = document.createElement("button");
+    star.type = "button";
+    star.className = "star-button" + (state.favourites.includes(record.rental_area) ? " saved" : "");
+    star.innerHTML = '<svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#star"></use></svg>';
+    star.setAttribute("aria-label", (state.favourites.includes(record.rental_area) ? "Remove " : "Save ") + record.rental_area + " as a favourite");
+    star.setAttribute("aria-pressed", String(state.favourites.includes(record.rental_area)));
+    star.addEventListener("click", () => toggleFavourite(record.rental_area));
+    areaCell.append(star, areaButton);
     row.append(areaCell, textCell(record.rental_region, "region-cell"));
     row.append(textCell(money(record.median_rent), "numeric" + (!available(record.median_rent) ? " missing-cell" : "")));
     const yoyCell = textCell(available(record.yoy_change_pct) ? percent(record.yoy_change_pct) : "—", "numeric");
@@ -470,12 +479,230 @@ async function openCustomJourney() {
   element("commute-status").append(link);
 }
 
+
+function loadSavedList(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value.filter((item) => typeof item === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveSavedList(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ }
+}
+
+const COMPARE_COLORS = ["#159878", "#b3541e", "#315fa8", "#7a4fa3"];
+
+function toggleFavourite(area) {
+  const index = state.favourites.indexOf(area);
+  if (index >= 0) {
+    state.favourites.splice(index, 1);
+    state.compareAreas = state.compareAreas.filter((item) => item !== area);
+  } else {
+    state.favourites.push(area);
+  }
+  saveSavedList("urban-atlas-favourites", state.favourites);
+  saveSavedList("urban-atlas-compare", state.compareAreas);
+  renderFavourites();
+  renderTable();
+  updateFavouriteButton();
+}
+
+function toggleCompare(area) {
+  const index = state.compareAreas.indexOf(area);
+  if (index >= 0) state.compareAreas.splice(index, 1);
+  else if (state.compareAreas.length >= 4) {
+    setText("compare-hint", "You can compare up to four areas. Remove one first.");
+    return;
+  } else state.compareAreas.push(area);
+  saveSavedList("urban-atlas-compare", state.compareAreas);
+  renderFavourites();
+}
+
+function updateFavouriteButton() {
+  const saved = state.favourites.includes(state.area);
+  const button = element("favourite-toggle");
+  button.setAttribute("aria-pressed", String(saved));
+  button.classList.toggle("saved", saved);
+  button.querySelector("span").textContent = saved ? "Saved" : "Save";
+  const badge = element("favourites-count");
+  badge.textContent = String(state.favourites.length);
+  badge.hidden = !state.favourites.length;
+  element("add-compare-button").textContent =
+    state.compareAreas.includes(state.area) ? "In comparison" : "Compare";
+}
+
+function areaRow(area) {
+  return state.records.find((row) =>
+    row.rental_area === area && sameLayout(row) && row.quarter === state.quarter);
+}
+
+function renderFavourites() {
+  updateFavouriteButton();
+  const grid = element("favourites-grid");
+  grid.replaceChildren();
+  if (!state.favourites.length) {
+    const empty = document.createElement("p");
+    empty.className = "favourites-empty";
+    empty.textContent = "No saved areas yet. Open an area and select Save, or tap the star in Area Comparison.";
+    grid.append(empty);
+  }
+  const allRows = state.records.filter((row) => sameLayout(row) && row.quarter === state.quarter);
+  const { ranks, total } = rentalRanks(allRows);
+  for (const area of state.favourites) {
+    const record = areaRow(area);
+    const info = state.areas.find((item) => item.name === area);
+    const card = document.createElement("article");
+    card.className = "favourite-card";
+    const title = document.createElement("h4");
+    title.textContent = area;
+    const region = document.createElement("p");
+    region.className = "favourite-region";
+    region.textContent = info ? info.region : "";
+    const rent = document.createElement("p");
+    rent.className = "favourite-rent";
+    rent.textContent = record ? money(record.median_rent) : "Not published";
+    const detail = document.createElement("p");
+    detail.className = "favourite-detail";
+    detail.textContent = record
+      ? `${percent(record.yoy_change_pct)} a year · ${available(record.lease_count) ? integerFormatter.format(record.lease_count) : "—"} leases · Rank ${ranks.get(area) || "—"}/${total}`
+      : "No data for this selection";
+    const actions = document.createElement("div");
+    actions.className = "favourite-actions";
+    const view = document.createElement("button");
+    view.type = "button";
+    view.className = "outline-button";
+    view.textContent = "View";
+    view.addEventListener("click", () => {
+      state.region = "";
+      element("region-select").value = "";
+      state.area = area;
+      updateAreaOptions();
+      render();
+      location.hash = "overview";
+    });
+    const compare = document.createElement("button");
+    compare.type = "button";
+    compare.className = "outline-button compare-toggle-button";
+    const inCompare = state.compareAreas.includes(area);
+    compare.textContent = inCompare ? "Comparing" : "Compare";
+    compare.setAttribute("aria-pressed", String(inCompare));
+    compare.classList.toggle("active", inCompare);
+    compare.addEventListener("click", () => toggleCompare(area));
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "reset-button";
+    remove.textContent = "Remove";
+    remove.addEventListener("click", () => toggleFavourite(area));
+    actions.append(view, compare, remove);
+    card.append(title, region, rent, detail, actions);
+    grid.append(card);
+  }
+  renderCompare();
+}
+
+function renderCompare() {
+  const areas = state.compareAreas.filter((area) => state.favourites.includes(area));
+  const chart = element("compare-chart");
+  const table = element("compare-table");
+  const legend = element("compare-legend");
+  legend.replaceChildren();
+  if (areas.length < 2) {
+    chart.hidden = true;
+    table.hidden = true;
+    setText("compare-hint", "Select “Compare” on at least two saved areas.");
+    return;
+  }
+  setText("compare-hint", `${layoutDefinition().label} · ${quarterLabel(state.quarter)} · Rolling annual figures`);
+  areas.forEach((area, index) => {
+    const item = document.createElement("span");
+    const swatch = document.createElement("i");
+    swatch.style.background = COMPARE_COLORS[index];
+    item.append(swatch, document.createTextNode(area));
+    legend.append(item);
+  });
+  // Metrics table
+  const allRows = state.records.filter((row) => sameLayout(row) && row.quarter === state.quarter);
+  const { ranks, total } = rentalRanks(allRows);
+  const metrics = [
+    ["Median weekly rent", (row) => row ? money(row.median_rent) : "—"],
+    ["Annual change", (row) => row ? percent(row.yoy_change_pct) : "—"],
+    ["Same quarter last year", (row) => row ? money(row.previous_year_rent) : "—"],
+    ["New leases (year)", (row) => row && available(row.lease_count) ? integerFormatter.format(row.lease_count) : "—"],
+    ["Rent rank", (row, area) => ranks.get(area) ? `${ranks.get(area)} / ${total}` : "Unranked"]
+  ];
+  table.replaceChildren();
+  const head = document.createElement("tr");
+  head.append(document.createElement("th"));
+  areas.forEach((area) => {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = area;
+    head.append(th);
+  });
+  table.append(head);
+  metrics.forEach(([label, format]) => {
+    const row = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = label;
+    row.append(th);
+    areas.forEach((area) => row.append(textCell(format(areaRow(area), area), "numeric")));
+    table.append(row);
+  });
+  table.hidden = false;
+  // Trend chart, one line per area
+  const quarters = state.quarters.filter((quarter) => quarter <= state.quarter).slice(-20);
+  const series = areas.map((area) => quarters.map((quarter) =>
+    state.records.find((row) => row.rental_area === area && sameLayout(row) && row.quarter === quarter)?.median_rent ?? null));
+  const values = series.flat().filter(available);
+  chart.replaceChildren();
+  if (!values.length) { chart.hidden = true; return; }
+  const width = 720, height = 260, left = 52, right = 16, top = 14, bottom = 30;
+  const minimum = Math.min(...values), maximum = Math.max(...values);
+  const padding = Math.max(20, (maximum - minimum) * .15);
+  const yMin = Math.max(0, Math.floor((minimum - padding) / 25) * 25);
+  const yMax = Math.ceil((maximum + padding) / 25) * 25;
+  const x = (index) => left + index * (width - left - right) / Math.max(1, quarters.length - 1);
+  const y = (value) => top + (yMax - value) / Math.max(1, yMax - yMin) * (height - top - bottom);
+  for (let index = 0; index <= 4; index++) {
+    const value = yMin + (yMax - yMin) * index / 4;
+    chart.append(svgNode("line", { x1: left, y1: y(value), x2: width - right, y2: y(value), class: "chart-grid-line" }));
+    chart.append(svgNode("text", { x: left - 10, y: y(value) + 4, "text-anchor": "end", class: "chart-axis-text" }, "$" + Math.round(value)));
+  }
+  [0, Math.floor((quarters.length - 1) / 2), quarters.length - 1].forEach((index) => {
+    chart.append(svgNode("text", { x: x(index), y: height - 10, "text-anchor": index === 0 ? "start" : index === quarters.length - 1 ? "end" : "middle", class: "chart-axis-text" }, quarterLabel(quarters[index])));
+  });
+  series.forEach((valuesForArea, areaIndex) => {
+    let path = "";
+    let penDown = false;
+    valuesForArea.forEach((value, index) => {
+      if (!available(value)) { penDown = false; return; }
+      path += (penDown ? " L " : " M ") + x(index).toFixed(2) + " " + y(value).toFixed(2);
+      penDown = true;
+    });
+    const line = svgNode("path", { d: path, class: "compare-line" });
+    line.style.stroke = COMPARE_COLORS[areaIndex];
+    chart.append(line);
+    const lastIndex = valuesForArea.map((value, index) => available(value) ? index : -1).filter((index) => index >= 0).at(-1);
+    if (lastIndex !== undefined) {
+      const dot = svgNode("circle", { cx: x(lastIndex), cy: y(valuesForArea[lastIndex]), r: 4, class: "compare-dot" });
+      dot.style.fill = COMPARE_COLORS[areaIndex];
+      chart.append(dot);
+    }
+  });
+  chart.hidden = false;
+}
+
 function render() {
   const rows = comparisonRows();
   const selected = rows.find((row) => row.rental_area === state.area);
   renderMetrics(selected, rows);
   renderChart();
   renderTable();
+  renderFavourites();
   updateUrl();
   if (commuteState.area !== state.area) updateCommute({ resetOrigin: true });
   document.dispatchEvent(new CustomEvent("urban-atlas-area-change", { detail: { area: state.area } }));
@@ -494,6 +721,12 @@ element("quarter-select").addEventListener("change", (event) => { state.quarter 
 element("ranking-search").addEventListener("input", (event) => { state.query = event.target.value.trim(); state.page = 1; renderTable(); });
 element("compare-toggle").addEventListener("change", (event) => { state.compare = event.target.checked; renderChart(); });
 element("refresh-button").addEventListener("click", () => loadData(true));
+element("favourite-toggle").addEventListener("click", () => toggleFavourite(state.area));
+element("add-compare-button").addEventListener("click", () => {
+  if (!state.favourites.includes(state.area)) toggleFavourite(state.area);
+  if (!state.compareAreas.includes(state.area)) toggleCompare(state.area);
+  location.hash = "favourites-heading";
+});
 element("export-button").addEventListener("click", exportCsv);
 element("previous-page").addEventListener("click", () => { state.page -= 1; renderTable(); });
 element("next-page").addEventListener("click", () => { state.page += 1; renderTable(); });

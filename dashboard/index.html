@@ -26,6 +26,7 @@
       <a href="#neighbourhood-heading"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#map"></use></svg><span>Neighbourhood Map</span></a>
       <a href="#trend-heading"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#chart-no-axes-combined"></use></svg><span>Rent Trends</span></a>
       <a href="#ranking-heading"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#table-2"></use></svg><span>Area Comparison</span></a>
+      <a href="#favourites-heading"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#star"></use></svg><span>Favourites</span><span class="nav-badge" id="favourites-count" hidden>0</span></a>
       <a href="#commute-heading"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#route"></use></svg><span>Commute Planner</span></a>
     </nav>
     <div class="workspace-resources">
@@ -169,6 +170,8 @@
           <span class="summary-icon"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#map-pin"></use></svg></span>
           <div><h2 id="selected-area">—</h2><p id="selection-description">—</p></div>
           <span class="selection-badge" id="selection-quarter">—</span>
+          <button type="button" class="favourite-button" id="favourite-toggle" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#star"></use></svg><span>Save</span></button>
+          <button type="button" class="outline-button" id="add-compare-button">Compare</button>
         </section>
         <section class="panel trend-panel" aria-labelledby="trend-heading">
           <div class="panel-heading">
@@ -233,6 +236,21 @@
         <div class="table-footer">
           <p id="table-summary" aria-live="polite">—</p>
           <div class="pagination"><button type="button" id="previous-page" aria-label="Previous page">Previous</button><span id="page-label">—</span><button type="button" id="next-page" aria-label="Next page">Next</button></div>
+        </div>
+      </section>
+
+
+      <section class="panel favourites-panel" aria-labelledby="favourites-heading">
+        <div class="panel-heading">
+          <div><h3 id="favourites-heading">Favourite areas</h3><p class="panel-description" id="favourites-description">Saved on this device. Pick two to four areas to compare side by side.</p></div>
+        </div>
+        <div class="favourites-grid" id="favourites-grid"></div>
+        <div class="compare-section" id="compare-section">
+          <h3>Side-by-side comparison</h3>
+          <p class="panel-description" id="compare-hint">Select “Compare” on at least two saved areas.</p>
+          <div class="compare-legend" id="compare-legend"></div>
+          <svg id="compare-chart" viewBox="0 0 720 260" role="img" aria-label="Median rent trends for compared areas" hidden></svg>
+          <div class="table-scroll"><table class="compare-table" id="compare-table" hidden></table></div>
         </div>
       </section>
 
