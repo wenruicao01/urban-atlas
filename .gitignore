@@ -6,7 +6,10 @@ __pycache__/
 
 # Raw and processed datasets
 data/raw/
-data/processed/
+data/processed/*
+# Published snapshot served by the cloud dashboard (public source data).
+!data/processed/rent_v2.csv
+data/cache/
 
 # Secrets and local configuration
 .env

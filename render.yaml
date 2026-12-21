@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: urban-atlas
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements-web.txt
+    startCommand: python src/dashboard.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.0"
+      - key: HOST
+        value: 0.0.0.0
+      # Serve the checked-in quarterly snapshot; no hosted database needed.
+      # To read hosted PostgreSQL instead, remove this and set DATABASE_URL.
+      - key: URBAN_ATLAS_DATA_SOURCE
+        value: csv

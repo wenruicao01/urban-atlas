@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2F3F5">
+  <title>Urban Atlas · Victoria Rental Observatory</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/overview-preview.css">
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/nearby.js" defer></script>
+  <script src="/overview-preview.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to dashboard</a>
+  <aside class="workspace-sidebar" aria-label="Urban Atlas workspace">
+    <a class="brand" href="#overview" aria-label="Urban Atlas overview">
+      <span class="brand-tile"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23V13l6-4v14m4 0V5l6 4v14m4 0v-8l2 2v6M5 27h22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Urban Atlas<span class="brand-caption">Victoria Rental Observatory</span></span>
+    </a>
+    <nav class="workspace-nav" aria-label="Dashboard sections">
+      <a href="#overview" aria-current="location"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#layout-dashboard"></use></svg><span>Overview</span></a>
+      <a href="#neighbourhood-heading"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#map"></use></svg><span>Neighbourhood Map</span></a>
+      <a href="#trend-heading"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#chart-no-axes-combined"></use></svg><span>Rent Trends</span></a>
+      <a href="#ranking-heading"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#table-2"></use></svg><span>Area Comparison</span></a>
+      <a href="#commute-heading"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#route"></use></svg><span>Commute Planner</span></a>
+    </nav>
+    <div class="workspace-resources">
+      <a class="workspace-foot" href="#methodology"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#circle-help"></use></svg><span>Data &amp; methodology</span></a>
+      <button class="workspace-collapse" id="workspace-collapse" type="button" aria-label="Collapse sidebar" aria-expanded="true"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#sliders-horizontal"></use></svg><span>Collapse sidebar</span></button>
+    </div>
+  </aside>
+
+  <main class="page-shell" id="overview">
+    <header class="workspace-topbar">
+      <form class="workspace-search" id="area-lookup" role="search" autocomplete="off">
+        <svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#search"></use></svg>
+        <label class="sr-only" for="area-lookup-input">Find a rental area</label>
+        <input id="area-lookup-input" type="search" placeholder="Find a rental area…" aria-controls="area-lookup-results">
+        <div id="area-lookup-results" class="lookup-results" hidden></div>
+      </form>
+      <div class="workspace-actions">
+        <div class="reporting-pill" aria-label="Reporting period"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#calendar-days"></use></svg><span id="dataset-period">—</span></div>
+        <button class="refresh-button" id="refresh-button" type="button"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#refresh-cw"></use></svg><span id="refresh-label">Refresh data</span></button>
+      </div>
+    </header>
+    <section class="intro">
+      <div><h1 id="workspace-title" tabindex="-1">Overview</h1><p class="intro-copy" id="dataset-description">Connecting to rental data…</p></div>
+      <p id="snapshot-status" role="status" aria-live="polite">Loading data…</p>
+    </section>
+
+    <div class="notice error-notice" id="error-notice" role="alert" hidden></div>
+    <div class="loading-panel" id="loading-panel" role="status">Loading rent trends and area data…</div>
+
+    <div id="dashboard-content" hidden>
+      <section class="filter-panel" aria-label="Rental data filters">
+        <label class="filter-field">Region
+          <select id="region-select" aria-label="Select region"></select>
+        </label>
+        <label class="filter-field area-filter">Rental area
+          <select id="area-select" aria-label="Select rental area"></select>
+        </label>
+        <label class="filter-field">Property type
+          <select id="layout-select" aria-label="Select property type"></select>
+        </label>
+        <label class="filter-field quarter-filter">Reporting quarter
+          <select id="quarter-select" aria-label="Select reporting quarter"></select>
+        </label>
+        <button type="button" class="reset-button" id="reset-button">Reset filters</button>
+      </section>
+
+      <section class="panel neighbourhood-panel" aria-labelledby="neighbourhood-heading">
+        <div class="map-stage">
+          <h2 id="neighbourhood-heading" class="sr-only">Neighbourhood map</h2>
+          <div id="neighbourhood-map" role="region" aria-label="Map of rental areas and nearby places"></div>
+          <div class="map-overview">
+            <p id="map-rental-context">Rental area: —</p>
+      <section class="metric-grid" aria-label="Rental metrics for the selected area">
+        <article class="metric-card primary-metric">
+          <p class="metric-label">Median weekly rent</p>
+          <p class="metric-value" id="rent-value">—</p>
+          <p class="metric-note" id="rent-note">Rolling annual median</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Annual rent change</p>
+          <p class="metric-value" id="yoy-value">—</p>
+          <p class="metric-note" id="yoy-note">Same property type, one year earlier</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">New leases</p>
+          <p class="metric-value" id="leases-value">—</p>
+          <p class="metric-note">Year ending in the selected quarter</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Rent rank</p>
+          <p class="metric-value" id="rank-value">—</p>
+          <p class="metric-note" id="rank-note">Among areas with published rents</p>
+        </article>
+      </section>
+          </div>
+          <div class="map-actions">
+            <button type="button" class="outline-button" id="map-area-locate"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#locate-fixed"></use></svg> Recenter</button>
+            <details class="map-layers">
+              <summary><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#layers"></use></svg> Map layers</summary>
+              <div class="map-layer-panel">
+                <div id="map-filters" class="map-filters" role="group" aria-label="Place categories"></div>
+                <p>Zoom in to see shops, stops and attractions. All loaded results are listed below the map.</p>
+              </div>
+            </details>
+          </div>
+          <span class="map-key"><span></span> Median weekly rent · AUD</span>
+        </div>
+        <div class="map-toolbar">
+          <strong id="map-origin-name">Locating the selected area…</strong>
+          <button type="button" class="map-text-button" id="map-return-origin">Show search area</button>
+        </div>
+        <details class="map-controls">
+          <summary><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#sliders-horizontal"></use></svg> Map controls &amp; place search</summary>
+        <div class="place-search-row">
+          <label class="place-query-label"><span class="sr-only">Search for places in Victoria</span><input id="place-query" type="search" placeholder="Search for an area, station, shop or landmark…" maxlength="200" autocomplete="off"></label>
+          <label class="place-purpose-label"><span class="sr-only">Search for a starting point or destination</span><select id="place-purpose"><option value="origin">Starting point</option><option value="destination">Destination</option></select></label>
+          <button type="button" class="commute-primary-button" id="place-search-button">Search places</button>
+          <label class="radius-field">Radius<select id="nearby-radius" aria-label="Nearby search radius"><option value="500">500 m</option><option value="1000">1 km</option><option value="2000" selected>2 km</option><option value="3000">3 km</option><option value="5000">5 km</option></select></label>
+        </div>
+        <div id="place-search-results" class="place-search-results" aria-live="polite" hidden></div>
+        <div class="area-map-scope"><label for="map-area-focus">Map reference point</label><select id="map-area-focus" disabled><option>Locating area…</option></select><span id="map-area-coverage"></span></div>
+        <p class="area-map-note" id="map-area-note">Select a rental area to see places near its reference points.</p>
+        <button type="button" class="outline-button" id="map-use-centre">Start from map centre</button>
+        <div class="landmark-shortcuts"><span>Popular destinations</span><button type="button" data-landmark="Flinders Street Station">City</button><button type="button" data-landmark="NGV International">NGV International</button><button type="button" data-landmark="State Library Victoria">State Library</button><button type="button" data-landmark="Federation Square Melbourne">Federation Square</button><button type="button" data-landmark="Royal Botanic Gardens Melbourne">Royal Botanic Gardens</button><button type="button" data-landmark="Melbourne Museum">Melbourne Museum</button></div>
+        </details>
+        <div class="map-selection" id="map-selection" hidden></div>
+        <details class="nearby-results">
+          <summary><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#layers"></use></svg> Nearby places <span id="nearby-total">—</span></summary>
+          <label class="sr-only" for="nearby-name-filter">Filter nearby places by name</label><input id="nearby-name-filter" class="nearby-name-filter" type="search" placeholder="Filter by shop or station name…" autocomplete="off">
+          <div class="nearby-list" id="nearby-list"><p class="nearby-empty">Preparing the map…</p></div>
+        </details>
+        <p class="map-status" id="nearby-status" role="status" aria-live="polite"></p>
+        <p class="map-source-note">Area reference points from <a href="https://discover.data.vic.gov.au/dataset/vicmap-features-locality-point" target="_blank" rel="noopener noreferrer">© State of Victoria · Vicmap</a> (CC BY 4.0). Map, places and additional St Kilda Road reference points from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> / Photon. Circles show the search radius around each reference point. Distances are measured in a straight line. The search returns up to 50 places per group at each point, and map coverage varies. Food shop names and tags come from public map records.</p>
+      </section>
+
+      <section class="panel commute-panel" aria-labelledby="commute-heading">
+        <div class="panel-heading">
+          <div><h3 id="commute-heading">Plan your commute</h3></div>
+          <a class="provider-badge" href="https://transport.vic.gov.au/journey" target="_blank" rel="noopener noreferrer">PTV Journey Planner</a>
+        </div>
+        <div class="commute-origin-row">
+          <label class="commute-origin-label">Starting point (station or address)
+            <input type="text" id="commute-origin" maxlength="240" placeholder="e.g. Clayton Station" autocomplete="off">
+          </label>
+          <button type="button" class="outline-button" id="commute-origin-update">Update start</button>
+          <button type="button" class="reset-button" id="commute-origin-reset">Use selected area</button>
+        </div>
+        <p id="commute-origin-note" class="commute-note" aria-live="polite">Preparing directions…</p>
+        <div class="commute-cards" id="commute-cards"></div>
+        <div class="commute-custom-row">
+          <label class="commute-custom-label">Other destination<input id="commute-destination" type="text" maxlength="240" placeholder="Enter a school, station, address or landmark" autocomplete="off"></label>
+          <button type="button" class="commute-primary-button" id="commute-custom-button">Get public transport directions</button>
+        </div>
+        <p class="commute-status" id="commute-status" role="status" aria-live="polite"></p>
+        <p class="commute-footnote">Open Google Maps to see travel times and choose a departure date and time. The PTV button copies the starting point and destination for you to enter in the Journey Planner.</p>
+      </section>
+
+      <div class="analysis-grid">
+        <section class="panel area-summary" aria-labelledby="selected-area">
+          <span class="summary-icon"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#map-pin"></use></svg></span>
+          <div><h2 id="selected-area">—</h2><p id="selection-description">—</p></div>
+          <span class="selection-badge" id="selection-quarter">—</span>
+        </section>
+        <section class="panel trend-panel" aria-labelledby="trend-heading">
+          <div class="panel-heading">
+            <div><h2 id="trend-heading">Rent trends</h2></div>
+            <div class="range-control" role="group" aria-label="Chart date range">
+              <button type="button" data-window="20" class="active" aria-pressed="true">5 years</button>
+              <button type="button" data-window="12" aria-pressed="false">3 years</button>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <span><i class="legend-line"></i>Median rent</span>
+            <label><input type="checkbox" id="compare-toggle" checked><i class="legend-line comparison-line"></i>Same quarter last year</label>
+          </div>
+          <div class="chart-container" id="chart-container">
+            <svg id="trend-chart" viewBox="0 0 440 204" role="img" aria-label="Rent trends for the selected area"></svg>
+          </div>
+          <div class="chart-readout" id="chart-readout" aria-live="polite">—</div>
+          <p class="chart-footnote">Each point represents the year ending in that reporting quarter. Gaps indicate missing or unpublished rents.</p>
+        </section>
+
+        <aside class="panel context-panel" aria-labelledby="context-heading">
+          <h2 id="context-heading">Market context</h2>
+          <div class="context-feature">
+            <span id="comparison-period">Same quarter last year</span>
+            <strong id="previous-rent-value">—</strong>
+            <p id="rent-difference">—</p>
+          </div>
+          <div class="coverage-section">
+            <div class="coverage-heading"><span>Published rents</span><strong id="coverage-fraction">—</strong></div>
+            <svg class="coverage-bar" viewBox="0 0 300 8" role="img" aria-label="Share of areas with published rents"><rect width="300" height="8" rx="4" class="coverage-background"/><rect id="coverage-fill" width="0" height="8" rx="4" class="coverage-foreground"/></svg>
+            <p id="coverage-note">—</p>
+          </div>
+          <div class="interpretation-note">
+            <span class="note-label">How areas are defined</span>
+            <p>Rent figures follow the government's original statistical areas. Some areas combine several suburbs and have a single published median.</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="panel ranking-panel" aria-labelledby="ranking-heading">
+        <div class="panel-heading ranking-heading">
+          <div><h3 id="ranking-heading">Compare rental areas</h3><p class="panel-description" id="ranking-description">—</p></div>
+          <div class="ranking-actions">
+            <label class="search-field"><span class="sr-only">Search areas in the comparison table</span><input id="ranking-search" type="search" placeholder="Search rental areas…" autocomplete="off"></label>
+            <button class="outline-button" id="export-button" type="button"><svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#download"></use></svg> Export CSV</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption class="sr-only">Rent by area for the selected region, property type and quarter. Select a column heading to sort.</caption>
+            <thead><tr>
+              <th scope="col" class="rank-column">Rent rank</th>
+              <th scope="col">Rental area</th>
+              <th scope="col" class="region-column">Region</th>
+              <th scope="col" class="numeric" aria-sort="descending"><button type="button" class="sort-button" data-sort="median_rent">Median rent <span class="sort-mark" aria-hidden="true">↓</span></button></th>
+              <th scope="col" class="numeric"><button type="button" class="sort-button" data-sort="yoy_change_pct">Annual change <span class="sort-mark" aria-hidden="true"></span></button></th>
+              <th scope="col" class="numeric"><button type="button" class="sort-button" data-sort="lease_count">Annual lease count <span class="sort-mark" aria-hidden="true"></span></button></th>
+            </tr></thead>
+            <tbody id="ranking-body"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <p id="table-summary" aria-live="polite">—</p>
+          <div class="pagination"><button type="button" id="previous-page" aria-label="Previous page">Previous</button><span id="page-label">—</span><button type="button" id="next-page" aria-label="Next page">Next</button></div>
+        </div>
+      </section>
+
+      <section class="methodology" id="methodology">
+        <div><span class="methodology-label">Data and reporting period</span><p>Urban Atlas and dbt process the Victorian rental statistics workbook. Quarters follow the workbook's reporting months. Lease counts cover the year ending in each reporting quarter.</p></div>
+        <div><span class="methodology-label">Unpublished values and annual change</span><p>Missing or suppressed figures appear as “Not published”. Annual change compares the same area and property type one calendar year earlier. The comparison requires two published values and a non-zero prior rent.</p></div>
+      </section>
+    </div>
+    <footer class="page-footer"><span>URBAN ATLAS</span><span id="footer-snapshot">Local rental data</span></footer>
+  </main>
+</body>
+</html>
