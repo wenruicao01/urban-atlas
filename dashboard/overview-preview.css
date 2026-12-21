@@ -383,6 +383,7 @@ body[data-view="overview"] .map-actions {
 }
 body[data-view="overview"] .map-layers { flex: 1; min-width: 0; }
 body[data-view="overview"] .map-layers > summary { display: none; }
+body[data-view="overview"] .map-layers::details-content { content-visibility: visible; }
 body[data-view="overview"] .map-layer-panel {
   position: static; width: auto; padding: 0; border: 0;
   box-shadow: none; background: transparent;

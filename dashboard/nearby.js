@@ -100,7 +100,7 @@
     if (!local.map) return;
     const places = visiblePlaces();
     local.markers.clearLayers();
-    const visibleMarkers = local.map.getZoom() >= 14 ? places : [];
+    const visibleMarkers = local.map.getZoom() >= 13 ? places : [];
     const cells = new Set();
     const cellSize = local.map.getZoom() >= 16 ? 20 : 35;
     visibleMarkers.forEach(place => {
