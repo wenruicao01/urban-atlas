@@ -588,3 +588,16 @@ body[data-view="overview"] .analysis-grid {
   .area-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body[data-view="overview"] .analysis-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Balance Overview: tighter top, airier bottom */
+body[data-view="overview"] .intro { margin-bottom: 10px; }
+body[data-view="overview"] .filter-panel { padding: 12px 16px; }
+body[data-view="overview"] .neighbourhood-panel { padding: 16px; }
+body[data-view="overview"] #neighbourhood-map { height: clamp(440px, 56dvh, 560px); }
+body[data-view="overview"] #dashboard-content { gap: 28px; }
+body[data-view="overview"] .area-cards-section h2 { margin: 4px 0 20px; }
+.area-cards { gap: 22px; }
+.area-card { padding: 24px; gap: 6px; }
+body[data-view="overview"] .analysis-grid { gap: 24px; }
+body[data-view="overview"] .analysis-grid .panel,
+body[data-view="overview"] .area-summary { padding: 24px; }
