@@ -456,7 +456,13 @@
       local.referenceLayer = L.layerGroup().addTo(local.map);
       local.map.on("moveend", renderRentMarkers);
       local.map.on("zoomend", renderPlaces);
+      let clickTimer = null;
+      local.map.on("dblclick", () => { if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; } });
       local.map.on("click", (event) => {
+        if (clickTimer) clearTimeout(clickTimer);
+        clickTimer = setTimeout(() => { clickTimer = null; showPointPopup(event); }, 260);
+      });
+      function showPointPopup(event) {
         const popup = node("div", undefined, "place-popup");
         popup.append(node("strong", "Selected map point"));
         const button = node("button", "Start here and find nearby places");
@@ -467,15 +473,10 @@
           local.map.closePopup();
           setOrigin({ name: "Selected map point", lat: event.latlng.lat, lon: event.latlng.lng });
           syncAreaToPoint(event.latlng.lat, event.latlng.lng);
-          if (nearest && nearest !== state.area) {
-            local.rentalArea = nearest;
-            byId("map-rental-context").textContent = `Rental area: ${nearest}`;
-            document.dispatchEvent(new CustomEvent("urban-atlas-preview-select", { detail: { area: nearest, showTrends: false } }));
-          }
         });
         popup.append(button);
         L.popup().setLatLng(event.latlng).setContent(popup).openOn(local.map);
-      });
+      }
     })().catch(error => { local.ready = null; throw error; });
     return local.ready;
   }
