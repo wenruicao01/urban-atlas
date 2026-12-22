@@ -107,7 +107,7 @@ async function loadData(preserveFilters = false) {
     optionsFor(element("layout-select"), LAYOUTS, state.layout);
     optionsFor(element("quarter-select"), [...state.quarters].reverse().map((quarter) => ({ value: quarter, label: quarterLabel(quarter) + " · " + monthLabel(quarter) })), state.quarter);
     updateAreaOptions();
-    setText("dataset-description", `${state.areas.length} rental areas · ${LAYOUTS.length} property types · ${state.quarters.length} reporting quarters`);
+    setText("dataset-description", "Compare weekly rents, check local amenities and plan your commute.");
     setText("dataset-period", monthLabel(state.quarters[0]) + " — " + monthLabel(state.quarters.at(-1)));
     setText("snapshot-status", `${integerFormatter.format(state.records.length)} records loaded`);
     const loadedAt = new Date(state.loadedAt).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" });

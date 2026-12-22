@@ -8,7 +8,7 @@
   const collapse = document.getElementById("workspace-collapse");
   const title = document.getElementById("workspace-title");
   const views = new Map([
-    ["#overview", ["overview", "Overview"]],
+    ["#overview", ["overview", "Explore rents across Victoria"]],
     ["#neighbourhood-heading", ["map", "Neighbourhood Map"]],
     ["#trend-heading", ["trends", "Rent Trends"]],
     ["#ranking-heading", ["comparison", "Area Comparison"]],
@@ -117,3 +117,10 @@
   });
   updateNavigation();
 })();
+
+  document.querySelectorAll("[data-quick-area]").forEach(button => {
+    button.addEventListener("click", () => {
+      document.dispatchEvent(new CustomEvent("urban-atlas-preview-select",
+        { detail: { area: button.dataset.quickArea, showTrends: false } }));
+    });
+  });
