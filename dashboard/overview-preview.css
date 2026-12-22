@@ -599,3 +599,6 @@ body { font-size: 16.5px; line-height: 1.55; }
   transition: transform .12s ease;
 }
 .rent-pill:hover { transform: scale(1.08); }
+
+/* Light Airbnb-like tint over OSM tiles */
+.leaflet-tile-pane { filter: saturate(.55) brightness(1.06) contrast(.92); }
