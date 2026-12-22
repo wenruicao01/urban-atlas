@@ -21,10 +21,10 @@
   --gap: 16px;
   --text-caption: .75rem;
   --text-label: .8125rem;
-  --text-body: .875rem;
-  --text-section: 1rem;
-  --text-page: 1.625rem;
-  --text-metric: 1.625rem;
+  --text-body: .90625rem;
+  --text-section: 1.03125rem;
+  --text-page: 1.5625rem;
+  --text-metric: 1.5625rem;
   font-family: Inter, system-ui, sans-serif;
   font-size: 16px;
 }
