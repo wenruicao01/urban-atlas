@@ -448,6 +448,20 @@
           button.textContent = "Loading nearby places…";
           local.map.closePopup();
           setOrigin({ name: "Selected map point", lat: event.latlng.lat, lon: event.latlng.lng });
+          // Keep the whole page in sync: switch the selected rental area to
+          // the nearest one, so metrics, summary and trends follow the map.
+          let nearest = null;
+          let nearestGap = Infinity;
+          for (const area of state.areas) {
+            const anchor = local.registry.areas[area.name]?.anchors[0];
+            if (!anchor) continue;
+            const gap = local.map.distance([event.latlng.lat, event.latlng.lng], [anchor.lat, anchor.lon]);
+            if (gap < nearestGap) { nearestGap = gap; nearest = area.name; }
+          }
+          if (nearest && nearest !== state.area) {
+            local.rentalArea = nearest;
+            document.dispatchEvent(new CustomEvent("urban-atlas-preview-select", { detail: { area: nearest, showTrends: false } }));
+          }
         });
         popup.append(button);
         L.popup().setLatLng(event.latlng).setContent(popup).openOn(local.map);
