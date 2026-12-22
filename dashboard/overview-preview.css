@@ -605,3 +605,7 @@ body { font-size: 16.5px; line-height: 1.55; }
 
 /* Hide date pill and Refresh data */
 .workspace-topbar { display: none !important; }
+
+.listing-links { display: inline-flex; gap: 14px; align-items: center; }
+.listing-links a { color: #2f7de1; font-weight: 600; text-decoration: none; }
+.listing-links a:hover { text-decoration: underline; }

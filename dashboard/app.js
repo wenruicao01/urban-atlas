@@ -706,6 +706,7 @@ function render() {
   renderTable();
   renderFavourites();
   renderAreaCards(rows);
+  updateListingLinks();
   updateUrl();
   if (commuteState.area !== state.area) updateCommute({ resetOrigin: true });
   document.dispatchEvent(new CustomEvent("urban-atlas-area-change", { detail: { area: state.area } }));
@@ -830,4 +831,13 @@ function renderAreaCards(rows) {
     });
     return card;
   }));
+}
+
+
+function updateListingLinks() {
+  const suburb = state.area.split("-")[0].trim().toLowerCase().replace(/\s+/g, "-");
+  const re = element("realestate-link");
+  const dm = element("domain-link");
+  if (re) re.href = `https://www.realestate.com.au/rent/in-${suburb},+vic/list-1`;
+  if (dm) dm.href = `https://www.domain.com.au/rent/${suburb}-vic/`;
 }
