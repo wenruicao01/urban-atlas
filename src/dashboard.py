@@ -261,7 +261,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                         "default_origin": DEFAULT_ORIGIN,
                         "tile_url": os.getenv(
                             "URBAN_ATLAS_TILE_URL",
-                            "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                            "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
                         ),
                         "attribution": "© OpenStreetMap contributors",
                     }

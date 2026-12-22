@@ -589,3 +589,13 @@ body { font-size: 16.5px; line-height: 1.55; }
 .intro h1, body[data-view="overview"] .intro h1 { font-weight: 700; letter-spacing: -.035em; }
 .workspace-nav a { font-size: 1rem; }
 .intro-copy { font-size: 1.125rem; color: #44546e; }
+
+/* Airbnb-style map: light basemap, white price pills */
+.leaflet-tile-pane { filter: saturate(.85) brightness(1.02); }
+.rent-pill {
+  background: white; color: #12284b; border: 0; border-radius: 999px;
+  padding: 7px 13px; font-weight: 700; font-size: .875rem;
+  box-shadow: 0 3px 12px rgba(20, 40, 80, .22); cursor: pointer;
+  transition: transform .12s ease;
+}
+.rent-pill:hover { transform: scale(1.08); }
