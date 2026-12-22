@@ -13,7 +13,7 @@
     { key: "tram", label: "Tram stops", mark: "T" },
     { key: "education", label: "Education", mark: "E" },
     { key: "medical", label: "Medical", mark: "+" },
-    { key: "attractions", label: "Attractions and culture", mark: "V" }
+    { key: "attractions", label: "Attractions", mark: "V" }
   ];
   const local = {
     map: null, markers: null, rentLayer: null, referenceLayer: null, referenceBounds: null,

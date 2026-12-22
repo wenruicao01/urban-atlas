@@ -506,3 +506,11 @@ body[data-view="overview"] .map-actions { align-items: flex-start; }
 body[data-view="overview"] .map-layers { order: 1; }
 body[data-view="overview"] #map-area-locate { order: 2; margin-left: 12px; }
 body[data-view="overview"] .map-overview p { display: inline-block; margin: 0; }
+
+/* Compact map header: search on top, chips below, no duplicate title/pill */
+body[data-view="overview"] #neighbourhood-heading { display: none; }
+body[data-view="overview"] .map-overview { display: none; }
+.address-search { padding: 0 0 10px; }
+body[data-view="overview"] .map-actions { padding: 0 0 10px; }
+body[data-view="overview"] .map-layers .map-filters { gap: 6px; }
+body[data-view="overview"] .map-layers .map-filter { padding: 4px 9px 4px 6px; font-size: var(--text-caption); }
