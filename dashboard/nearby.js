@@ -117,6 +117,7 @@
       marker.addTo(local.markers);
     });
     byId("nearby-total").textContent = local.data ? `${places.length} ${places.length === 1 ? "place" : "places"}` : "Loading…";
+    if (document.body.dataset.view === "overview") return;
     const list = byId("nearby-list");
     list.replaceChildren();
     if (!local.data) {
@@ -127,9 +128,9 @@
       list.append(node("p", "No mapped places match these filters. Try increasing the radius, enabling more categories or searching for a specific place.", "nearby-empty"));
       return;
     }
-    const priority = { coles: 0, woolworths: 0, aldi: 0, grocers: 1, rail: 2, tram: 3, bus: 4, attractions: 5, food: 6 };
+    const priority = { coles: 0, woolworths: 0, aldi: 0, grocers: 1, rail: 2, tram: 3, bus: 4, education: 5, medical: 5, attractions: 6, food: 7 };
     const ordered = [...places].sort((a, b) => priority[a.category] - priority[b.category] || a.distance_m - b.distance_m);
-    ordered.forEach(place => {
+    ordered.slice(0, 80).forEach(place => {
       const item = node("button", undefined, "nearby-place-item");
       item.type = "button";
       item.setAttribute("aria-label", `View ${place.name}`);

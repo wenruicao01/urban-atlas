@@ -489,3 +489,14 @@ body:not([data-view="favourites"]) .favourites-panel { display: none; }
 .marker-medical { background: #c0392b; }
 .place-list-badge.marker-education { background: #315fa8; }
 .place-list-badge.marker-medical { background: #c0392b; }
+
+/* Roomier map header: context pill in flow, chips spaced out */
+body[data-view="overview"] .map-overview {
+  position: static; order: 1; width: auto; padding: 8px 0 0; background: transparent;
+}
+body[data-view="overview"] .map-actions { padding: 10px 0 14px; gap: 10px; }
+body[data-view="overview"] .map-layers .map-filters { gap: 8px; }
+body[data-view="overview"] .map-layers .map-filter { padding: 6px 11px 6px 7px; }
+@media (max-width: 720px) {
+  body[data-view="overview"] .map-overview { position: static; padding: 8px 0 0; }
+}
