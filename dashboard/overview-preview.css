@@ -578,3 +578,8 @@ body[data-view] #neighbourhood-map {
   height: clamp(460px, 62dvh, 640px) !important;
   max-width: 980px; margin-inline: auto; width: 100%;
 }
+
+/* Harmonised type: one family, consistent scale */
+body, button, input, select { font-family: "DM Sans", system-ui, sans-serif; }
+h1, h2, h3, .brand, .area-card strong { font-family: "DM Sans", system-ui, sans-serif; letter-spacing: -.02em; }
+.workspace-nav a { font-weight: 600; }
