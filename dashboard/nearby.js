@@ -496,6 +496,7 @@
       if (local.map && local.map.getContainer().clientWidth) {
         local.map.invalidateSize({ pan: false });
         renderRentMarkers();
+        renderPlaces();
       }
     });
   });
