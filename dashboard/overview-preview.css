@@ -697,3 +697,10 @@ body[data-view="overview"] .filter-panel {
 .hero-layout { display: flex; align-items: center; border-left: 1px solid #e3ecf7; padding-left: 18px; }
 .hero-layout select { border: 0; background: transparent; font-weight: 600; height: 44px; }
 body[data-view="overview"] .filter-panel label:has(#layout-select) { display: none; }
+
+/* Fix top nav: horizontal row, slim bar */
+.workspace-sidebar .workspace-nav {
+  display: flex; flex-direction: row; align-items: center; gap: 4px;
+}
+.workspace-sidebar { min-height: 0; }
+body[data-view="overview"] .intro { min-height: calc(100dvh - 170px); }
