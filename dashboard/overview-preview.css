@@ -601,3 +601,12 @@ body[data-view="overview"] .area-cards-section h2 { margin: 4px 0 20px; }
 body[data-view="overview"] .analysis-grid { gap: 24px; }
 body[data-view="overview"] .analysis-grid .panel,
 body[data-view="overview"] .area-summary { padding: 24px; }
+
+/* Compact Overview header block */
+body[data-view="overview"] .intro { display: flex; align-items: baseline; gap: 16px; margin: 0 0 14px; }
+body[data-view="overview"] .intro h1 { font-size: 1.5rem; display: inline; }
+body[data-view="overview"] .intro-copy { display: inline; margin-left: 12px; }
+body[data-view="overview"] #snapshot-status { display: none; }
+body[data-view="overview"] .filter-panel { padding: 10px 14px; }
+body[data-view="overview"] .filter-panel label { font-size: var(--text-caption); }
+body[data-view="overview"] .filter-panel select { height: 38px; }
