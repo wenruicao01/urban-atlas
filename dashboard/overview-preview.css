@@ -570,3 +570,5 @@ body[data-view="map"] .map-layer-panel {max-height:min(58vh,460px);overflow-y:au
 /* Smaller map */
 #neighbourhood-map { height: clamp(380px, 52dvh, 520px); }
 body[data-view="map"] #neighbourhood-map { height: clamp(460px, calc(100dvh - 260px), 720px); }
+
+body[data-view] #neighbourhood-map { height: clamp(360px, 48dvh, 480px) !important; }
