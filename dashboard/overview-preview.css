@@ -609,3 +609,13 @@ body { font-size: 16.5px; line-height: 1.55; }
 .listing-links { display: inline-flex; gap: 14px; align-items: center; }
 .listing-links a { color: #2f7de1; font-weight: 600; text-decoration: none; }
 .listing-links a:hover { text-decoration: underline; }
+
+/* Harmonised filter typography everywhere */
+.filter-panel label, .filter-label {
+  font-size: .8125rem; font-weight: 600; color: #5b6b82; letter-spacing: .01em;
+}
+.filter-panel select {
+  font-size: .9375rem; font-weight: 550; color: #12284b;
+}
+.intro h1 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 700; }
+body[data-view="overview"] .intro h1 { font-size: clamp(2.25rem, 4.5vw, 3.25rem); }
