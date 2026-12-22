@@ -418,6 +418,24 @@
       if (searchId === local.searchId) byId("place-search-button").disabled = false;
     }
   }
+
+  function syncAreaToPoint(lat, lon) {
+    // Keep the whole page in sync: switch the selected rental area to the
+    // nearest one, so metrics, summary and trends follow the map.
+    let nearest = null;
+    let nearestGap = Infinity;
+    for (const area of state.areas) {
+      const anchor = local.registry.areas[area.name]?.anchors[0];
+      if (!anchor) continue;
+      const gap = local.map.distance([lat, lon], [anchor.lat, anchor.lon]);
+      if (gap < nearestGap) { nearestGap = gap; nearest = area.name; }
+    }
+    if (nearest && nearest !== state.area) {
+      local.rentalArea = nearest;
+      byId("map-rental-context").textContent = `Rental area: ${nearest}`;
+      document.dispatchEvent(new CustomEvent("urban-atlas-preview-select", { detail: { area: nearest, showTrends: false } }));
+    }
+  }
   async function ensureMap() {
     if (local.ready) return local.ready;
     local.ready = (async () => {
@@ -448,16 +466,7 @@
           button.textContent = "Loading nearby places…";
           local.map.closePopup();
           setOrigin({ name: "Selected map point", lat: event.latlng.lat, lon: event.latlng.lng });
-          // Keep the whole page in sync: switch the selected rental area to
-          // the nearest one, so metrics, summary and trends follow the map.
-          let nearest = null;
-          let nearestGap = Infinity;
-          for (const area of state.areas) {
-            const anchor = local.registry.areas[area.name]?.anchors[0];
-            if (!anchor) continue;
-            const gap = local.map.distance([event.latlng.lat, event.latlng.lng], [anchor.lat, anchor.lon]);
-            if (gap < nearestGap) { nearestGap = gap; nearest = area.name; }
-          }
+          syncAreaToPoint(event.latlng.lat, event.latlng.lng);
           if (nearest && nearest !== state.area) {
             local.rentalArea = nearest;
             byId("map-rental-context").textContent = `Rental area: ${nearest}`;
@@ -484,6 +493,47 @@
         renderRentMarkers();
       }
     });
+  });
+
+  async function searchAddress() {
+    const query = byId("address-query").value.trim();
+    const results = byId("address-search-results");
+    if (!query) { byId("address-query").focus(); return; }
+    await ensureMap();
+    const searchId = ++local.searchId;
+    results.hidden = false;
+    results.replaceChildren(node("p", "Searching for that address…"));
+    byId("address-search-button").disabled = true;
+    try {
+      const response = await fetch("/api/places/search?" + new URLSearchParams({ q: query }));
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Address search is temporarily unavailable.");
+      if (searchId !== local.searchId) return;
+      results.replaceChildren();
+      if (!payload.results.length) {
+        results.append(node("p", "No matching address. Try adding the suburb, e.g. “100 Swanston St Melbourne”."));
+      }
+      payload.results.forEach(place => {
+        const button = node("button", undefined, "place-search-result");
+        button.type = "button";
+        button.append(node("strong", place.name), node("small", [place.osm_value, place.address].filter(Boolean).join(" · ")));
+        button.addEventListener("click", () => {
+          results.hidden = true;
+          setOrigin(place);
+          syncAreaToPoint(place.lat, place.lon);
+          local.map.setView([place.lat, place.lon], Math.max(local.map.getZoom(), 16));
+        });
+        results.append(button);
+      });
+    } catch (error) {
+      if (searchId === local.searchId) results.replaceChildren(node("p", error.message));
+    } finally {
+      if (searchId === local.searchId) byId("address-search-button").disabled = false;
+    }
+  }
+  byId("address-search-button").addEventListener("click", searchAddress);
+  byId("address-query").addEventListener("keydown", (event) => {
+    if (event.key === "Enter") searchAddress();
   });
   byId("place-search-button").addEventListener("click", () => searchPlaces(byId("place-query").value.trim(), byId("place-purpose").value));
   byId("place-query").addEventListener("keydown", (event) => {

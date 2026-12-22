@@ -474,3 +474,11 @@ body:not([data-view="favourites"]) .favourites-panel { display: none; }
 .area-summary #add-compare-button { flex: none; white-space: nowrap; }
 
 .leaflet-control-zoom a { width: 36px; height: 36px; line-height: 36px; font-size: 20px; }
+
+.address-search { display: flex; gap: 8px; padding: 12px 12px 0; }
+.address-search-label { flex: 1; min-width: 0; }
+.address-search input {
+  width: 100%; height: 40px; padding: 8px 14px; border: 1px solid var(--border);
+  border-radius: 999px; background: #f7f8fa; font-size: var(--text-body);
+}
+.address-search-results { margin: 8px 12px 0; }

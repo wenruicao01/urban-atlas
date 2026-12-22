@@ -97,6 +97,11 @@
       </section>
 
       <section class="panel neighbourhood-panel" aria-labelledby="neighbourhood-heading">
+        <div class="address-search">
+          <label class="address-search-label"><span class="sr-only">Search a street address</span><input id="address-query" type="search" placeholder="Search a street address, e.g. 100 Swanston St Melbourne" maxlength="200" autocomplete="off"></label>
+          <button type="button" class="commute-primary-button" id="address-search-button">Find address</button>
+        </div>
+        <div id="address-search-results" class="place-search-results address-search-results" aria-live="polite" hidden></div>
         <div class="map-stage">
           <h2 id="neighbourhood-heading" class="sr-only">Neighbourhood map</h2>
           <div id="neighbourhood-map" role="region" aria-label="Map of rental areas and nearby places"></div>
