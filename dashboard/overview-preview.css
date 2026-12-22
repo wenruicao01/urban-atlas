@@ -566,3 +566,7 @@ body[data-view="map"] .map-layer-panel {max-height:min(58vh,460px);overflow-y:au
   .atlas-layout .ui-icon,.atlas-go .ui-icon{display:none}
   .hero-quick button{padding:.7em}
 }
+
+/* Smaller map */
+#neighbourhood-map { height: clamp(380px, 52dvh, 520px); }
+body[data-view="map"] #neighbourhood-map { height: clamp(460px, calc(100dvh - 260px), 720px); }
