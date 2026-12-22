@@ -261,9 +261,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
                         "default_origin": DEFAULT_ORIGIN,
                         "tile_url": os.getenv(
                             "URBAN_ATLAS_TILE_URL",
-                            "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
                         ),
-                        "attribution": "© OpenStreetMap contributors",
+                        "attribution": "Esri, HERE, Garmin, © OpenStreetMap contributors",
                     }
                 elif path == "/api/places/search":
                     payload = self.server.places.search(parameters.get("q", [""])[0])
