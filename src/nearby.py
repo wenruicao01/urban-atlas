@@ -286,8 +286,15 @@ class PublicPlaces:
             raise ValueError("Enter a place name between 2 and 200 characters")
         if any(ord(character) < 32 for character in query):
             raise ValueError("Invalid place name")
+        cleaned = query.strip()
+        # Tolerate missing spaces like "littlelonsdale" and missing city
+        for prefix in ("little", "mount", "saint", "st"):
+            cleaned = __import__("re").sub(
+                rf"(?i)\b{prefix}(?=[a-z]{{3,}})", prefix + " ", cleaned)
+        if "melbourne" not in cleaned.lower() and "victoria" not in cleaned.lower():
+            cleaned += " Melbourne"
         parameters = [
-            ("q", query.strip()), ("limit", 6), ("lang", "en"),
+            ("q", cleaned), ("limit", 6), ("lang", "en"),
             ("countrycode", "AU"),
             ("bbox", ",".join(str(number) for number in VIC_BOUNDS)),
         ]
