@@ -156,3 +156,10 @@
   window.addEventListener("hashchange", () => updateNavigation(true));
   updateNavigation();
 })();
+
+// Refresh/date pill only on the old self-use domain
+if (location.hostname === "urban-atlas-chi.vercel.app") {
+  const style = document.createElement("style");
+  style.textContent = ".workspace-topbar{display:flex !important}";
+  document.head.append(style);
+}
