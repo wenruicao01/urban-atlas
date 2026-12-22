@@ -443,7 +443,12 @@
         popup.append(node("strong", "Selected map point"));
         const button = node("button", "Start here and find nearby places");
         button.type = "button";
-        button.addEventListener("click", () => setOrigin({ name: "Selected map point", lat: event.latlng.lat, lon: event.latlng.lng }));
+        button.addEventListener("click", () => {
+          button.disabled = true;
+          button.textContent = "Loading nearby places…";
+          local.map.closePopup();
+          setOrigin({ name: "Selected map point", lat: event.latlng.lat, lon: event.latlng.lng });
+        });
         popup.append(button);
         L.popup().setLatLng(event.latlng).setContent(popup).openOn(local.map);
       });
