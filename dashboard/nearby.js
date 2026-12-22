@@ -66,7 +66,17 @@
     return category === "food" ? "food" : "attractions";
   }
   function renderFilters() {
-    byId("map-filters").replaceChildren(...categories.map(category => {
+    const chips = [];
+    categories.forEach(category => {
+      chips.push(chipFor(category));
+      if (category.key === "food" || category.key === "tram") {
+        const br = node("span", undefined, "map-filter-break");
+        chips.push(br);
+      }
+    });
+    byId("map-filters").replaceChildren(...chips);
+  }
+  function chipFor(category) {
       const successful = local.data && local.data.successful_groups.includes(groupForCategory(category.key));
       const count = successful ? local.data.counts[category.key] : "—";
       const button = node("button", undefined, "map-filter filter-" + category.key);
@@ -83,7 +93,6 @@
         renderPlaces();
       });
       return button;
-    }));
   }
   function visiblePlaces() {
     const query = byId("nearby-name-filter").value.trim().toLocaleLowerCase().replace(/\bwws\b/g, "woolworths");
@@ -531,8 +540,20 @@
       if (!response.ok) throw new Error(payload.error || "Address search is temporarily unavailable.");
       if (searchId !== local.searchId) return;
       results.replaceChildren();
-      if (!payload.results.length) {
-        results.append(node("p", "No matching address. Try adding the suburb, e.g. “100 Swanston St Melbourne”."));
+      const areaMatches = state.areas.filter(area =>
+        area.name.toLocaleLowerCase().includes(query.toLocaleLowerCase())).slice(0, 5);
+      areaMatches.forEach(area => {
+        const button = node("button", undefined, "place-search-result");
+        button.type = "button";
+        button.append(node("strong", area.name), node("small", "Rental area · " + area.region));
+        button.addEventListener("click", () => {
+          results.hidden = true;
+          document.dispatchEvent(new CustomEvent("urban-atlas-preview-select", { detail: { area: area.name, showTrends: false } }));
+        });
+        results.append(button);
+      });
+      if (!payload.results.length && !areaMatches.length) {
+        results.append(node("p", "No matching area or address. Try adding the suburb, e.g. “100 Swanston St Melbourne”."));
       }
       payload.results.forEach(place => {
         const button = node("button", undefined, "place-search-result");
