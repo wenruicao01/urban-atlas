@@ -530,3 +530,6 @@ body[data-view="overview"] .map-layers .map-filters {
 .map-filter-break { flex-basis: 100%; height: 0; }
 body[data-view="overview"] .map-layers .map-filter { padding: 7px 13px 7px 8px; }
 body[data-view="overview"] .map-actions { padding: 4px 0 16px; }
+
+/* One search only: hide the topbar area lookup */
+.workspace-search { display: none; }

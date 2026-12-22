@@ -6,7 +6,7 @@
     { key: "coles", label: "Coles", mark: "C" },
     { key: "woolworths", label: "Woolworths / WWS", mark: "W" },
     { key: "aldi", label: "ALDI", mark: "A" },
-    { key: "grocers", label: "Other grocers", mark: "G" },
+    { key: "grocers", label: "Other supermarkets", mark: "G" },
     { key: "food", label: "Food shops", mark: "F" },
     { key: "rail", label: "Train stations", mark: "R" },
     { key: "bus", label: "Bus stops", mark: "B" },
