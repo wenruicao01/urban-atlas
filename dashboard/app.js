@@ -158,6 +158,8 @@ function renderMetrics(selected, rows) {
   const leases = selected ? selected.lease_count : null;
   const previous = selected ? selected.previous_year_rent : null;
   setMetric("rent-value", money(rent), rent);
+  setText("map-area-name", state.area);
+  setText("map-price", available(rent) ? money(rent) + " / week" : "Rent not published");
   setText("rent-note", available(rent) ? "Rolling annual median" : "Value missing or suppressed in the source");
   setMetric("yoy-value", percent(yoy), yoy);
   directionClass(element("yoy-value"), yoy);
@@ -321,12 +323,12 @@ function renderTable() {
       state.area = record.rental_area;
       element("area-select").value = state.area;
       render();
-      element("selected-area").scrollIntoView({ behavior: "smooth", block: "start" });
+      location.hash = "trend-heading";
     });
     const star = document.createElement("button");
     star.type = "button";
     star.className = "star-button" + (state.favourites.includes(record.rental_area) ? " saved" : "");
-    star.innerHTML = '<svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#star"></use></svg>';
+    star.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#save-heart"></use></svg>';
     star.setAttribute("aria-label", (state.favourites.includes(record.rental_area) ? "Remove " : "Save ") + record.rental_area + " as a favourite");
     star.setAttribute("aria-pressed", String(state.favourites.includes(record.rental_area)));
     star.addEventListener("click", () => toggleFavourite(record.rental_area));
@@ -527,6 +529,8 @@ function updateFavouriteButton() {
   button.setAttribute("aria-pressed", String(saved));
   button.classList.toggle("saved", saved);
   button.querySelector("span").textContent = saved ? "Saved" : "Save";
+  element("map-save").setAttribute("aria-pressed", String(saved));
+  element("map-save").setAttribute("aria-label", (saved ? "Unsave " : "Save ") + state.area);
   const badge = element("favourites-count");
   badge.textContent = String(state.favourites.length);
   badge.hidden = !state.favourites.length;
@@ -546,7 +550,7 @@ function renderFavourites() {
   if (!state.favourites.length) {
     const empty = document.createElement("p");
     empty.className = "favourites-empty";
-    empty.textContent = "No saved areas yet. Open an area and select Save, or tap the star in Area Comparison.";
+    empty.textContent = "No saved areas yet. Open an area and select Save, or tap the heart in Area Comparison.";
     grid.append(empty);
   }
   const allRows = state.records.filter((row) => sameLayout(row) && row.quarter === state.quarter);
@@ -581,7 +585,7 @@ function renderFavourites() {
       state.area = area;
       updateAreaOptions();
       render();
-      location.hash = "overview";
+      location.hash = "neighbourhood-heading";
     });
     const compare = document.createElement("button");
     compare.type = "button";
@@ -822,7 +826,7 @@ function renderAreaCards(rows) {
       state.area = row.rental_area;
       element("area-select").value = row.rental_area;
       render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      location.hash = "neighbourhood-heading";
     });
     return card;
   }));

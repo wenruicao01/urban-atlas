@@ -17,7 +17,7 @@
   ];
   const local = {
     map: null, markers: null, rentLayer: null, referenceLayer: null, referenceBounds: null,
-    origin: null, radius: 2000, places: [], enabled: new Set(categories.map(c => c.key)),
+    origin: null, radius: 2000, places: [], enabled: new Set(),
     data: null, rentalArea: "", searchId: 0, loadId: 0,
     selected: null, destinationMarker: null, ready: null,
     registry: null, references: [], points: [], areaId: 0, controller: null
@@ -134,7 +134,7 @@
       return;
     }
     if (!places.length) {
-      list.append(node("p", "No mapped places match these filters. Try increasing the radius, enabling more categories or searching for a specific place.", "nearby-empty"));
+      list.append(node("p", !local.enabled.size ? "Choose a category in Map layers to see nearby places." : "No mapped places match these filters. Try increasing the radius, enabling more categories or searching for a specific place.", "nearby-empty"));
       return;
     }
     const priority = { coles: 0, woolworths: 0, aldi: 0, grocers: 1, rail: 2, tram: 3, bus: 4, education: 5, medical: 5, attractions: 6, food: 7 };
@@ -153,7 +153,7 @@
     });
   }
   function renderRentMarkers() {
-    if (!local.rentLayer) return;
+    if (!local.rentLayer || !local.registry || document.body.dataset.view !== "map") return;
     local.rentLayer.clearLayers();
     const map = local.map;
     const rents = new Map(state.records.filter(row => sameLayout(row) && row.quarter === state.quarter)
@@ -172,7 +172,7 @@
       const point = map.latLngToContainerPoint([anchor.lat, anchor.lon]);
       const row = rents.get(area.name);
       const label = available(row?.median_rent) ? money(row.median_rent) : "N/A";
-      const width = Math.min(270, Math.max(105, area.name.length * 7 + 58));
+      const width = area.name === state.area ? Math.min(270, Math.max(125, area.name.length * 8 + 64)) : 76;
       const rect = { left: point.x - width / 2, right: point.x + width / 2, top: point.y - 34, bottom: point.y + 5 };
       if (rect.left < 10 || rect.right > container.width - 10 || rect.top < 14 || rect.bottom > container.height - 31) continue;
       if (overlay.width && rect.left < overlay.right - container.left + 8 && rect.top < overlay.bottom - container.top + 6 && rect.bottom > overlay.top - container.top - 6) continue;
@@ -181,7 +181,8 @@
       occupied.push(rect);
       const selected = area.name === state.area;
       const pill = node("span", undefined, "rent-pill");
-      pill.append(node("span", area.name), node("strong", label));
+      if (selected) pill.append(node("span", area.name));
+      pill.append(node("strong", label));
       const marker = L.marker([anchor.lat, anchor.lon], {
         title: area.name + " · " + label,
         zIndexOffset: selected ? 1800 : 1200,
@@ -319,7 +320,7 @@
     local.points.forEach((point, index) => {
       L.marker([point.lat, point.lon], { icon: icon("origin"), title: `Reference point: ${point.name}`, zIndexOffset: 1000 })
         .addTo(local.referenceLayer).bindPopup(node("strong", point.name + (index === 0 ? " · Current starting point" : " · Select in the reference point menu")));
-      const circle = L.circle([point.lat, point.lon], { radius: local.radius, color: "#168578", weight: 1, fillOpacity: .025, dashArray: "5 5", interactive: false }).addTo(local.referenceLayer);
+      const circle = L.circle([point.lat, point.lon], { radius: local.radius, color: "#317cf2", weight: 1, fillOpacity: .08, dashArray: "5 5", interactive: false }).addTo(local.referenceLayer);
       local.referenceBounds.extend(circle.getBounds());
     });
     local.map.fitBounds(local.referenceBounds, { padding: [20, 20], maxZoom: 16, animate: false });
@@ -360,7 +361,8 @@
     byId("place-search-button").disabled = false;
     byId("place-search-results").hidden = true;
     byId("nearby-name-filter").value = "";
-    local.enabled = new Set(categories.map(category => category.key));
+    byId("address-search-button").disabled = false;
+    byId("address-search-results").hidden = true;
     local.origin = null;
     local.points = [];
     clearPlaces();
@@ -510,12 +512,17 @@
   }
   document.addEventListener("urban-atlas-area-change", (event) => {
     const area = event.detail.area;
-    if (local.rentalArea === area) return;
+    if (document.body.dataset.view !== "map" || local.rentalArea === area) return;
     locateArea(area);
   });
   document.addEventListener("urban-atlas-area-reset", (event) => locateArea(event.detail.area));
   document.addEventListener("urban-atlas-preview-rents", renderRentMarkers);
   document.addEventListener("urban-atlas-preview-view", () => {
+    if (document.body.dataset.view !== "map") return;
+    if (state.records.length && local.rentalArea !== state.area) {
+      locateArea(state.area);
+      return;
+    }
     requestAnimationFrame(() => {
       if (local.map && local.map.getContainer().clientWidth) {
         local.map.invalidateSize({ pan: false });
@@ -529,7 +536,12 @@
     const query = byId("address-query").value.trim();
     const results = byId("address-search-results");
     if (!query) { byId("address-query").focus(); return; }
-    await ensureMap();
+    try { await ensureMap(); }
+    catch (error) {
+      results.hidden = false;
+      results.replaceChildren(node("p", error.message));
+      return;
+    }
     const searchId = ++local.searchId;
     results.hidden = false;
     results.replaceChildren(node("p", "Searching for that address…"));

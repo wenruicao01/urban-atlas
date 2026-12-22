@@ -13,7 +13,25 @@ from datetime import datetime, timezone
 from pathlib import Path
 from threading import Lock
 
-import requests
+from http.client import HTTPException
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+try:
+    import requests
+except ImportError:  # A local CSV preview also works with stock Python.
+    requests = None
+
+
+def _place_request(url, parameters):
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    if requests is None:
+        request = Request(url + "?" + urlencode(parameters, doseq=True), headers=headers)
+        with urlopen(request, timeout=10) as response:
+            return json.load(response)
+    response = requests.get(url, params=parameters, headers=headers, timeout=(3, 7))
+    response.raise_for_status()
+    return response.json()
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -229,14 +247,7 @@ class PublicPlaces:
                 time.sleep(wait)
             PublicPlaces._last_request = time.monotonic()
             try:
-                response = requests.get(
-                    self.base_url + endpoint,
-                    params=parameters,
-                    headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
-                    timeout=(3, 7),
-                )
-                response.raise_for_status()
-                payload = response.json()
+                payload = _place_request(self.base_url + endpoint, parameters)
                 if not isinstance(payload, dict) or not isinstance(payload.get("features"), list):
                     raise ValueError("Unexpected map provider response")
                 fetched_at = datetime.now(timezone.utc).isoformat()
@@ -263,7 +274,7 @@ class PublicPlaces:
                     # the cache is an optimization, never a requirement.
                     pass
                 return payload, fetched_at, False
-            except (requests.RequestException, ValueError) as error:
+            except (OSError, HTTPException, ValueError) as error:
                 if cached and time.time() - cached.get("saved_at", 0) < 7 * 86400:
                     return cached["payload"], cached["fetched_at"], True
                 raise MapServiceError(

@@ -51,6 +51,9 @@ DATA_COLUMNS = [
     "yoy_change_pct",
 ]
 STATIC_ASSETS = {
+    "/assets/koala-source.png": ("assets/koala-source.png", "image/png"),
+    "/assets/poppins.woff": ("assets/poppins.woff", "font/woff"),
+    "/assets/dm-sans.woff": ("assets/dm-sans.woff", "font/woff"),
     "/": ("index.html", "text/html; charset=utf-8"),
     "/index.html": ("index.html", "text/html; charset=utf-8"),
     "/styles.css": ("styles.css", "text/css; charset=utf-8"),
@@ -67,9 +70,6 @@ STATIC_ASSETS = {
     ),
     "/overview-preview.js": (
         "overview-preview.js", "text/javascript; charset=utf-8"
-    ),
-    "/vendor/inter/InterVariable.woff2": (
-        "vendor/inter/InterVariable.woff2", "font/woff2"
     ),
     "/vendor/lucide/icons.svg": (
         "vendor/lucide/icons.svg", "image/svg+xml"
