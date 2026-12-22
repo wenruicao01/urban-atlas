@@ -449,12 +449,23 @@
       const config = await response.json();
       local.registry = await registryResponse.json();
       local.map = L.map("neighbourhood-map", {
-        scrollWheelZoom: true, zoomSnap: 0.5, wheelPxPerZoomLevel: 90,
+        scrollWheelZoom: false, zoomSnap: 0.5,
         attributionControl: true, minZoom: 7,
         maxBounds: [[-39.2, 140.8], [-33.7, 150.2]], maxBoundsViscosity: 1.0
       })
         .setView([-37, 145], 7);
       local.map.zoomControl.setPosition("bottomright");
+      // Trackpad: two-finger swipe pans the map; pinch (ctrl+wheel) zooms.
+      local.map.getContainer().addEventListener("wheel", (event) => {
+        event.preventDefault();
+        if (event.ctrlKey) {
+          const point = local.map.mouseEventToContainerPoint(event);
+          const zoom = local.map.getZoom() + (event.deltaY < 0 ? 0.5 : -0.5);
+          local.map.setZoomAround(point, zoom);
+        } else {
+          local.map.panBy([event.deltaX, event.deltaY], { animate: false });
+        }
+      }, { passive: false });
       L.tileLayer(config.tile_url, {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
