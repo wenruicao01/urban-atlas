@@ -514,3 +514,11 @@ body[data-view="overview"] .map-overview { display: none; }
 body[data-view="overview"] .map-actions { padding: 0 0 10px; }
 body[data-view="overview"] .map-layers .map-filters { gap: 6px; }
 body[data-view="overview"] .map-layers .map-filter { padding: 4px 9px 4px 6px; font-size: var(--text-caption); }
+
+/* Minimal map panel: one scrolling chip row, taller map */
+body[data-view="overview"] .map-layers .map-filters {
+  flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+}
+body[data-view="overview"] .map-layers .map-filters::-webkit-scrollbar { display: none; }
+body[data-view="overview"] .map-layers .map-filter { flex: none; white-space: nowrap; }
+body[data-view="overview"] #neighbourhood-map { height: clamp(480px, 62dvh, 640px); }
