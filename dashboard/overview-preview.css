@@ -622,3 +622,4 @@ body[data-view="overview"] .intro h1 { font-size: clamp(2.25rem, 4.5vw, 3.25rem)
 
 /* Smaller page titles outside Overview */
 body:not([data-view="overview"]) .intro h1 { font-size: 1.5rem; }
+body:not([data-view="overview"]) .intro h1 { font-size: 1.875rem; }
