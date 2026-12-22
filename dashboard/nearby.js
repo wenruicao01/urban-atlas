@@ -460,6 +460,7 @@
           }
           if (nearest && nearest !== state.area) {
             local.rentalArea = nearest;
+            byId("map-rental-context").textContent = `Rental area: ${nearest}`;
             document.dispatchEvent(new CustomEvent("urban-atlas-preview-select", { detail: { area: nearest, showTrends: false } }));
           }
         });
