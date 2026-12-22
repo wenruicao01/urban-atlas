@@ -533,3 +533,30 @@ body[data-view="overview"] .map-actions { padding: 4px 0 16px; }
 
 /* One search only: hide the topbar area lookup */
 .workspace-search { display: none; }
+
+/* Airbnb-style Overview: spacious, search-first, less dashboard density */
+body[data-view="overview"] .metric-grid { display: none; }
+body[data-view="overview"] #dashboard-content { gap: 20px; }
+body[data-view="overview"] .filter-panel {
+  padding: 18px 20px; border-radius: 20px;
+}
+body[data-view="overview"] .filter-panel select { height: 44px; padding-inline: 16px; }
+body[data-view="overview"] .neighbourhood-panel {
+  padding: 20px; border-radius: 24px;
+}
+body[data-view="overview"] .address-search input {
+  height: 52px; padding-inline: 20px; font-size: 1rem; background: white;
+  box-shadow: 0 2px 10px rgba(20, 30, 30, .06);
+}
+body[data-view="overview"] .address-search button { padding-inline: 26px; border-radius: 999px; }
+body[data-view="overview"] .map-actions { padding: 6px 0 18px; }
+body[data-view="overview"] .map-layers .map-filters { gap: 12px 10px; }
+body[data-view="overview"] .map-layers .map-filter { padding: 8px 14px 8px 9px; font-size: var(--text-label); }
+body[data-view="overview"] #neighbourhood-map {
+  height: clamp(520px, 66dvh, 680px); border-radius: 20px;
+}
+body[data-view="overview"] .analysis-grid { gap: 20px; }
+body[data-view="overview"] .analysis-grid .panel,
+body[data-view="overview"] .area-summary { border-radius: 20px; padding: 20px; }
+body[data-view="overview"] .area-summary h2 { font-size: 1.375rem; }
+body[data-view="overview"] .intro h1 { font-size: 2rem; }
