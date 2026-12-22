@@ -619,3 +619,6 @@ body { font-size: 16.5px; line-height: 1.55; }
 }
 .intro h1 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 700; }
 body[data-view="overview"] .intro h1 { font-size: clamp(2.25rem, 4.5vw, 3.25rem); }
+
+/* Smaller page titles outside Overview */
+body:not([data-view="overview"]) .intro h1 { font-size: 1.5rem; }
