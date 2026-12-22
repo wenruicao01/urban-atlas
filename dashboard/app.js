@@ -701,6 +701,7 @@ function render() {
   renderChart();
   renderTable();
   renderFavourites();
+  renderAreaCards(rows);
   updateUrl();
   if (commuteState.area !== state.area) updateCommute({ resetOrigin: true });
   document.dispatchEvent(new CustomEvent("urban-atlas-area-change", { detail: { area: state.area } }));
@@ -799,3 +800,30 @@ document.addEventListener("urban-atlas-origin", (event) => {
   updateCommute();
 });
 loadData();
+
+
+function renderAreaCards(rows) {
+  const container = element("area-cards");
+  if (!container) return;
+  const top = rows.filter((row) => available(row.median_rent))
+    .sort((a, b) => (b.lease_count || 0) - (a.lease_count || 0)).slice(0, 8);
+  container.replaceChildren(...top.map((row) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "area-card" + (row.rental_area === state.area ? " selected" : "");
+    const yoy = available(row.yoy_change_pct)
+      ? `${row.yoy_change_pct > 0 ? "+" : ""}${row.yoy_change_pct.toFixed(1)}% vs last year` : "Change not published";
+    card.innerHTML = `<strong></strong><span class="area-card-region"></span>` +
+      `<span class="area-card-rent">${money(row.median_rent)} <small>/ week</small></span>` +
+      `<span class="area-card-meta">${yoy} · ${(row.lease_count || 0).toLocaleString()} new leases</span>`;
+    card.querySelector("strong").textContent = row.rental_area;
+    card.querySelector(".area-card-region").textContent = row.rental_region;
+    card.addEventListener("click", () => {
+      state.area = row.rental_area;
+      element("area-select").value = row.rental_area;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    return card;
+  }));
+}
