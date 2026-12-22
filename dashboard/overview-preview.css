@@ -500,3 +500,9 @@ body[data-view="overview"] .map-layers .map-filter { padding: 6px 11px 6px 7px; 
 @media (max-width: 720px) {
   body[data-view="overview"] .map-overview { position: static; padding: 8px 0 0; }
 }
+
+/* Map header: chips full width, Recenter top-right */
+body[data-view="overview"] .map-actions { align-items: flex-start; }
+body[data-view="overview"] .map-layers { order: 1; }
+body[data-view="overview"] #map-area-locate { order: 2; margin-left: 12px; }
+body[data-view="overview"] .map-overview p { display: inline-block; margin: 0; }
