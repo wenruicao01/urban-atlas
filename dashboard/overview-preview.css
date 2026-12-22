@@ -472,3 +472,5 @@ body:not([data-view="favourites"]) .favourites-panel { display: none; }
 .area-summary .selection-badge,
 .area-summary .favourite-button,
 .area-summary #add-compare-button { flex: none; white-space: nowrap; }
+
+.leaflet-control-zoom a { width: 36px; height: 36px; line-height: 36px; font-size: 20px; }

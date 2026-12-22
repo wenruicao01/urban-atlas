@@ -426,7 +426,7 @@
       if (!response.ok || !registryResponse.ok) throw new Error("Map settings are unavailable. Restart the local dashboard.");
       const config = await response.json();
       local.registry = await registryResponse.json();
-      local.map = L.map("neighbourhood-map", { scrollWheelZoom: false, attributionControl: true })
+      local.map = L.map("neighbourhood-map", { scrollWheelZoom: true, zoomSnap: 0.5, wheelPxPerZoomLevel: 90, attributionControl: true })
         .setView([-37, 145], 7);
       local.map.zoomControl.setPosition("bottomright");
       L.tileLayer(config.tile_url, {
