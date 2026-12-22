@@ -482,3 +482,10 @@ body:not([data-view="favourites"]) .favourites-panel { display: none; }
   border-radius: 999px; background: #f7f8fa; font-size: var(--text-body);
 }
 .address-search-results { margin: 8px 12px 0; }
+
+.filter-education i { background: #315fa8; }
+.filter-medical i { background: #c0392b; }
+.marker-education { background: #315fa8; }
+.marker-medical { background: #c0392b; }
+.place-list-badge.marker-education { background: #315fa8; }
+.place-list-badge.marker-medical { background: #c0392b; }

@@ -42,6 +42,14 @@ GROUPS = {
     "rail": ["railway:station", "railway:halt"],
     "bus": ["highway:bus_stop", "amenity:bus_station"],
     "tram": ["railway:tram_stop"],
+    "education": [
+        "amenity:school", "amenity:kindergarten", "amenity:university",
+        "amenity:college", "amenity:childcare",
+    ],
+    "medical": [
+        "amenity:hospital", "amenity:clinic", "amenity:doctors",
+        "amenity:dentist", "amenity:pharmacy",
+    ],
     "attractions": [
         "tourism:attraction", "tourism:museum", "tourism:gallery",
         "tourism:zoo", "tourism:aquarium", "tourism:theme_park",
@@ -59,6 +67,8 @@ CATEGORY_LABELS = {
     "rail": "Train station",
     "bus": "Bus stop",
     "tram": "Tram stop",
+    "education": "School or education provider",
+    "medical": "Hospital, clinic or pharmacy",
     "attractions": "Attraction or cultural venue",
 }
 
@@ -68,6 +78,8 @@ GROUP_LABELS = {
     "rail": "Train stations",
     "bus": "Bus stops",
     "tram": "Tram stops",
+    "education": "Education",
+    "medical": "Medical care",
     "attractions": "Attractions and cultural venues",
 }
 
@@ -125,6 +137,10 @@ def category_for(properties):
         return "bus"
     if key == "amenity" and value == "bus_station":
         return "bus"
+    if key == "amenity" and value in {"school", "kindergarten", "university", "college", "childcare"}:
+        return "education"
+    if key == "amenity" and value in {"hospital", "clinic", "doctors", "dentist", "pharmacy"}:
+        return "medical"
     if key == "tourism":
         return "attractions"
     if key == "amenity" and value in {"arts_centre", "library", "theatre"}:

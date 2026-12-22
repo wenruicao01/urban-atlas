@@ -11,6 +11,8 @@
     { key: "rail", label: "Train stations", mark: "R" },
     { key: "bus", label: "Bus stops", mark: "B" },
     { key: "tram", label: "Tram stops", mark: "T" },
+    { key: "education", label: "Education", mark: "E" },
+    { key: "medical", label: "Medical", mark: "+" },
     { key: "attractions", label: "Attractions and culture", mark: "V" }
   ];
   const local = {
@@ -47,7 +49,7 @@
   function icon(category) {
     const definition = categories.find(item => item.key === category);
     const mark = definition ? definition.mark : category === "origin" ? "S" : "D";
-    const icons = { rail: "train-front", bus: "bus-front", tram: "tram-front", grocers: "shopping-basket", food: "shopping-basket", attractions: "landmark", origin: "map-pin", destination: "map-pin" };
+    const icons = { rail: "train-front", bus: "bus-front", tram: "tram-front", grocers: "shopping-basket", food: "shopping-basket", attractions: "landmark", education: "book-open", medical: "cross", origin: "map-pin", destination: "map-pin" };
     const symbol = icons[category];
     const content = symbol ? '<svg class="ui-icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#' + symbol + '"></use></svg>' : mark;
     const size = category === "origin" || category === "destination" ? 34 : 26;
@@ -60,6 +62,7 @@
   function groupForCategory(category) {
     if (["coles", "woolworths", "aldi", "grocers"].includes(category)) return "supermarkets";
     if (["rail", "bus", "tram"].includes(category)) return category;
+    if (category === "education" || category === "medical") return category;
     return category === "food" ? "food" : "attractions";
   }
   function renderFilters() {
