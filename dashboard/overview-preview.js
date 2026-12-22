@@ -124,3 +124,14 @@
         { detail: { area: button.dataset.quickArea, showTrends: false } }));
     });
   });
+
+  // Mockup layout: search lives in the hero, nav labels shortened
+  const intro = document.querySelector(".intro");
+  const search = document.querySelector(".address-search");
+  const quick = document.querySelector(".hero-quick");
+  if (intro && search) intro.insertBefore(search, quick);
+  const labels = { "Overview": "Home", "Neighbourhood Map": "Map", "Rent Trends": "Trends",
+    "Area Comparison": "Compare", "Favourites": "Saved", "Commute Planner": "Commute" };
+  document.querySelectorAll(".workspace-nav a span").forEach(span => {
+    if (labels[span.textContent]) span.textContent = labels[span.textContent];
+  });
