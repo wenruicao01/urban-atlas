@@ -627,3 +627,6 @@ body:not([data-view="overview"]) .intro h1 { font-size: 28px; }
 
 /* Full-colour street map like realestate */
 .leaflet-tile-pane { filter: none; }
+
+/* Back to original map tint */
+.leaflet-tile-pane { filter: saturate(.55) brightness(1.06) contrast(.92); }
