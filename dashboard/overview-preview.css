@@ -583,3 +583,9 @@ body[data-view] #neighbourhood-map {
 body, button, input, select { font-family: "DM Sans", system-ui, sans-serif; }
 h1, h2, h3, .brand, .area-card strong { font-family: "DM Sans", system-ui, sans-serif; letter-spacing: -.02em; }
 .workspace-nav a { font-weight: 600; }
+
+/* Type scale v2 */
+body { font-size: 16.5px; line-height: 1.55; }
+.intro h1, body[data-view="overview"] .intro h1 { font-weight: 700; letter-spacing: -.035em; }
+.workspace-nav a { font-size: 1rem; }
+.intro-copy { font-size: 1.125rem; color: #44546e; }
