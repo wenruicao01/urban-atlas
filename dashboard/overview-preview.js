@@ -97,7 +97,8 @@
     const hash = views.has(location.hash) ? location.hash : "#overview";
     const [view, label] = views.get(hash);
     document.body.dataset.view = view;
-    title.textContent = label;
+    if (view === "overview") title.innerHTML = 'Explore rents across <span class="hero-accent">Victoria</span>';
+    else title.textContent = label;
     document.dispatchEvent(new Event("urban-atlas-preview-view"));
     [...nav, document.querySelector(".workspace-foot")].forEach(link => {
       if (link.hash === hash) link.setAttribute("aria-current", "location");
@@ -135,3 +136,22 @@
   document.querySelectorAll(".workspace-nav a span").forEach(span => {
     if (labels[span.textContent]) span.textContent = labels[span.textContent];
   });
+
+  // Feedback pill at the end of the top nav, like the mockup
+  const navBar = document.querySelector(".workspace-nav");
+  if (navBar && !navBar.querySelector(".nav-feedback")) {
+    const feedback = document.createElement("a");
+    feedback.className = "nav-feedback";
+    feedback.href = "#methodology";
+    feedback.textContent = "Feedback";
+    navBar.append(feedback);
+  }
+  // Layout picker inside the hero search, like the mockup
+  const layoutSelect = document.getElementById("layout-select");
+  const searchBox = document.querySelector(".address-search");
+  if (layoutSelect && searchBox && !searchBox.querySelector(".hero-layout")) {
+    const wrap = document.createElement("span");
+    wrap.className = "hero-layout";
+    searchBox.insertBefore(wrap, searchBox.querySelector("button"));
+    wrap.append(layoutSelect);
+  }
