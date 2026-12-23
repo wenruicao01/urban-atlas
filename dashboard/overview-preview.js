@@ -157,8 +157,8 @@
   updateNavigation();
 })();
 
-// Refresh/date pill only on the old self-use domain
-if (location.hostname === "urban-atlas-chi.vercel.app") {
+// Refresh/date pill only with ?admin=1 (owner view; visitors don't see it)
+if (new URLSearchParams(location.search).get("admin") === "1") {
   const style = document.createElement("style");
   style.textContent = ".workspace-topbar{display:flex !important}";
   document.head.append(style);
