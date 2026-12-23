@@ -160,6 +160,6 @@
 // Refresh/date pill only with ?admin=1 (owner view; visitors don't see it)
 if (new URLSearchParams(location.search).get("admin") === "1") {
   const style = document.createElement("style");
-  style.textContent = ".workspace-topbar{display:flex !important;position:fixed;top:76px;right:20px;z-index:1200;background:#fff;border:1px solid #e3e8f0;border-radius:999px;padding:6px 10px;box-shadow:0 4px 16px rgba(15,35,70,.12)}";
+  style.textContent = ".workspace-topbar{display:flex !important;float:right;margin:14px 0}";
   document.head.append(style);
 }
